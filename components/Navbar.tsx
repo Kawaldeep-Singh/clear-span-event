@@ -12,6 +12,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const isActive = (href: string) => href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  const isComingSoon = (href: string) => ["/projects", "/turnkey", "/about", "/contact"].includes(href);
 
   return <>
     <header className="sticky top-0 z-50 border-b border-brand-midnight/[.07] bg-white/95 shadow-[0_4px_24px_rgba(8,35,69,.045)] backdrop-blur-xl">
@@ -24,22 +25,26 @@ export default function Navbar() {
         <div className="hidden items-center gap-1 xl:flex">
           {site.nav.map(item => {
             const active = isActive(item.href);
-            return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`group relative isolate inline-flex items-center gap-2 rounded-full px-3.5 py-2.5 text-[13px] font-semibold transition-colors ${active ? "text-brand-orange" : "text-brand-midnight/70 hover:text-brand-orange"}`}>
+            const className = `group relative isolate inline-flex items-center gap-2 rounded-full px-3.5 py-2.5 text-[13px] font-semibold transition-colors ${active ? "text-brand-orange" : "text-brand-midnight/70 hover:text-brand-orange"}`;
+            const content = <>
               {active && <motion.span layoutId="active-nav-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} className="absolute inset-0 -z-10 rounded-full bg-[#FFF4E9] ring-1 ring-brand-orange/10" />}
               {active && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-orange shadow-[0_0_0_3px_rgba(242,106,16,.12)]" />}
               <span>{item.label}</span>
               {!active && <span className="absolute inset-x-3 bottom-1 h-px origin-left scale-x-0 bg-brand-orange/70 transition-transform duration-300 group-hover:scale-x-100" />}
-            </Link>;
+            </>;
+            return isComingSoon(item.href)
+              ? <span key={item.href} aria-disabled="true" className={`${className} cursor-default`}>{content}</span>
+              : <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={className}>{content}</Link>;
           })}
         </div>
 
         <div className="hidden items-center gap-4 xl:flex">
           <span className="hidden text-right 2xl:block"><span className="block text-[9px] font-bold uppercase tracking-[.12em] text-slate-400">Planning an event?</span><span className="mt-0.5 block text-xs font-semibold text-brand-midnight">Let’s make it memorable</span></span>
-          <Link href="/contact" className="group inline-flex items-center gap-2 rounded-full bg-brand-midnight px-5 py-3 text-sm font-bold text-white shadow-[0_7px_18px_rgba(8,35,69,.14)] transition hover:-translate-y-0.5 hover:bg-brand-orange">Get a Quote <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link>
+          <span aria-disabled="true" className="inline-flex cursor-default items-center gap-2 rounded-full bg-brand-midnight px-5 py-3 text-sm font-bold text-white shadow-[0_7px_18px_rgba(8,35,69,.14)]">Get a Quote <ArrowUpRight size={15} /></span>
         </div>
 
         <div className="flex items-center gap-2 xl:hidden">
-          <Link href="/contact" className="rounded-full bg-brand-orange px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#dc5d0d] sm:px-5 sm:text-sm">Get a Quote</Link>
+          <span aria-disabled="true" className="cursor-default rounded-full bg-brand-orange px-4 py-2.5 text-xs font-bold text-white shadow-sm sm:px-5 sm:text-sm">Get a Quote</span>
           <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-site-menu" aria-label={open ? "Close menu" : "Open menu"} className={`grid h-11 w-11 place-items-center rounded-full border transition ${open ? "border-brand-orange/20 bg-[#FFF4E9] text-brand-orange" : "border-brand-midnight/10 text-brand-midnight hover:bg-brand-warm"}`}>{open ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </nav>
@@ -52,14 +57,18 @@ export default function Navbar() {
         <div className="mx-auto max-w-7xl divide-y divide-brand-midnight/[.07]">
           {site.nav.map((item, index) => {
             const active = isActive(item.href);
-            return <motion.div key={item.href} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .035 * index }}>
-              <Link href={item.href} aria-current={active ? "page" : undefined} onClick={() => setOpen(false)} className={`my-1 flex items-center justify-between rounded-xl px-4 py-3.5 font-semibold transition-colors ${active ? "bg-[#FFF4E9] text-brand-orange" : "text-brand-midnight hover:bg-brand-warm"}`}>
+            const className = `my-1 flex items-center justify-between rounded-xl px-4 py-3.5 font-semibold transition-colors ${active ? "bg-[#FFF4E9] text-brand-orange" : "text-brand-midnight hover:bg-brand-warm"}`;
+            const content = <>
                 <span>{item.label}</span>{active && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-brand-orange shadow-[0_0_0_4px_rgba(242,106,16,.12)]" />}
-              </Link>
+            </>;
+            return <motion.div key={item.href} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .035 * index }}>
+              {isComingSoon(item.href)
+                ? <span aria-disabled="true" className={`${className} cursor-default`}>{content}</span>
+                : <Link href={item.href} aria-current={active ? "page" : undefined} onClick={() => setOpen(false)} className={className}>{content}</Link>}
             </motion.div>;
           })}
         </div>
-        <Link href="/contact" onClick={() => setOpen(false)} className="mx-auto mt-4 flex max-w-7xl items-center justify-center gap-2 rounded-full bg-brand-midnight px-6 py-3.5 font-bold text-white transition hover:bg-brand-orange">Plan your event <ArrowUpRight size={16} /></Link>
+        <span aria-disabled="true" className="mx-auto mt-4 flex max-w-7xl cursor-default items-center justify-center gap-2 rounded-full bg-brand-midnight px-6 py-3.5 font-bold text-white">Plan your event <ArrowUpRight size={16} /></span>
       </motion.div>
     </>}</AnimatePresence>
   </>;
