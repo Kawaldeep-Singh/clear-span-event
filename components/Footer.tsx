@@ -1,0 +1,13 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Facebook, Instagram, Linkedin } from "lucide-react";
+import { site } from "@/data/site";
+import { companyAddress, contacts } from "@/data/infrastructure";
+import { FooterRibbon } from "./RibbonShapes";
+const socialIcons = { Instagram, Facebook, LinkedIn: Linkedin };
+export default function Footer() {
+  return <footer className="relative overflow-hidden bg-[#031a34] text-white"><FooterRibbon/><div className="site-container relative z-10 grid gap-10 py-14 md:grid-cols-[1.15fr_.75fr_1fr] md:py-16"><div><Link href="/" aria-label="Clear Span Events home" className="relative block h-[144px] w-[144px] overflow-hidden rounded-2xl bg-white p-2"><Image src="/logo-transparent.png" alt="Clear Span Events logo" fill sizes="144px" className="object-contain"/></Link><p className="mt-5 max-w-sm text-sm leading-6 text-white/58">{site.footer.about}<br/><span className="mt-2 block text-[10px] font-bold uppercase tracking-[.16em] text-white/35">{site.tagline}</span></p><div className="mt-5 flex gap-2.5">{site.social.map(item => { const Icon = socialIcons[item.label as keyof typeof socialIcons]; return <a key={item.label} href={item.href} aria-label={item.label} className="rounded-full border border-white/15 p-2.5 text-white/65 transition hover:border-brand-amber hover:text-brand-amber"><Icon size={16}/></a>; })}</div></div>
+    <div><h3 className="font-display text-xl">Explore</h3><div className="mt-5 flex flex-col gap-3">{site.footer.links.map(item=><Link key={item.href} href={item.href} className="w-fit text-sm text-white/58 transition hover:translate-x-1 hover:text-white">{item.label}</Link>)}</div></div>
+    <div><h3 className="font-display text-xl">Get in touch</h3><div className="mt-5 space-y-2 text-sm text-white/60">{contacts.map(contact=><a key={contact.name} href={`tel:${contact.tel}`} className="block transition hover:text-brand-amber">{contact.name} · {contact.phone}</a>)}<a href="mailto:info@clearspanevents.com" className="block transition hover:text-brand-amber">info@clearspanevents.com</a><p className="max-w-sm leading-6">{companyAddress}</p></div><Link href="/contact" className="mt-5 inline-flex rounded-full border border-white/20 px-4 py-2.5 text-xs font-bold text-white transition hover:border-brand-amber hover:text-brand-amber">Plan an event</Link></div>
+  </div><div className="border-t border-white/10"><div className="site-container flex flex-col gap-2 py-5 text-[10px] text-white/38 sm:flex-row sm:items-center sm:justify-between"><span>© 2026 Clear Span Events Pvt. Ltd. All rights reserved.</span><span>Imported German Marquees · Turnkey Event Infrastructure</span></div></div></footer>;
+}

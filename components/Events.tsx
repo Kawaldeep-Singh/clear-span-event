@@ -1,0 +1,10 @@
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import { optionalEventPhoto, site } from "@/data/site";
+import Reveal from "./Reveal";
+import { RibbonDivider } from "./RibbonShapes";
+export default function Events() {
+  const copy = site.sections.events;
+  return <section id="events" className="relative overflow-hidden bg-brand-warm py-20 md:py-28"><RibbonDivider/><div className="site-container relative z-10 grid gap-10 lg:grid-cols-[.72fr_1.28fr] lg:items-start"><Reveal><div className="lg:sticky lg:top-32"><p className="eyebrow">{copy.eyebrow}</p><h2 className="section-title mt-4">{copy.title}<br/><span className="italic text-brand-orange">{copy.accent}</span></h2><p className="mt-5 max-w-sm text-sm leading-7 text-slate-600">{copy.description}</p><Link href="#contact" className="mt-6 inline-flex items-center gap-2 border-b border-brand-orange pb-2 text-sm font-bold text-brand-midnight">{copy.link} <ArrowUpRight size={16}/></Link></div></Reveal><div className="divide-y divide-brand-midnight/10">{site.events.map((event,i)=>{const image=optionalEventPhoto(event.photo); return <Reveal key={event.name} delay={i*.04}><div className="group flex items-center gap-4 py-5 sm:gap-7 md:py-7"><span className="font-display text-2xl text-brand-orange/70 sm:text-3xl">0{i+1}</span><h3 className="font-display text-[1.65rem] font-medium leading-none tracking-[-.03em] text-brand-midnight transition group-hover:translate-x-1 group-hover:text-brand-orange sm:text-4xl md:text-5xl">{event.name}</h3>{image && <span className="relative ml-auto hidden h-16 w-24 overflow-hidden rounded-xl sm:block"><Image src={image} alt={`${event.name} event`} fill sizes="96px" className="object-cover"/></span>}<span className={`${image ? "ml-0" : "ml-auto"} grid h-10 w-10 shrink-0 place-items-center rounded-full border border-brand-midnight/12 text-brand-midnight/45 transition group-hover:border-brand-orange group-hover:bg-brand-orange group-hover:text-white`}><ArrowUpRight size={17}/></span></div></Reveal>;})}</div></div></section>;
+}

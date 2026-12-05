@@ -1,0 +1,7 @@
+import Image from "next/image";
+import Reveal from "./Reveal";
+import { installationSteps } from "@/data/infrastructure";
+
+export default function InstallationProcess() {
+  return <section className="overflow-hidden bg-brand-midnight py-20 text-white md:py-24"><div className="site-container"><Reveal><div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end"><div><p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-brand-amber">From site plan to handover</p><h2 className="mt-3 font-display text-4xl tracking-[-.04em] sm:text-5xl">Installation, <span className="italic text-brand-amber">step by step.</span></h2></div><p className="max-w-md text-sm leading-6 text-white/60">An experienced site crew coordinates each stage to get your space ready on schedule.</p></div></Reveal><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{installationSteps.map((step,index)=><Reveal key={step.title} delay={index*.04}><article className="group relative overflow-hidden rounded-[1.4rem] border border-white/10 bg-white/5"><div className="relative h-[185px] overflow-hidden"><Image src={step.image} alt={step.alt} fill sizes="(max-width: 1024px) 45vw, 18vw" className="object-cover transition duration-700 group-hover:scale-[1.04]"/><span className="absolute left-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-brand-orange text-xs font-extrabold text-white">0{index+1}</span></div><h3 className="px-4 py-4 text-sm font-semibold">{step.title}</h3></article></Reveal>)}</div></div></section>;
+}
