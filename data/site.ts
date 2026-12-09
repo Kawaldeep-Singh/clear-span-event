@@ -10,7 +10,7 @@ export const site = {
     whatsapp: "https://wa.me/919310091706",
     mapLabel: "Saidulajaib, New Delhi 110030"
   },
-  nav: [{ label: "Home", href: "/" }, { label: "Marquees", href: "/marquees" }, { label: "Projects", href: "/projects" }, { label: "Turnkey", href: "/turnkey" }, { label: "About", href: "/about" }, { label: "Contact", href: "/contact" }],
+  nav: [{ label: "Home", href: "/" }, { label: "Marquees", href: "/marquees" }, { label: "Projects", href: "/projects" }, { label: "Turnkey", href: "/turnkey" }, { label: "Furniture", href: "/furniture" }, { label: "Washrooms", href: "/washrooms" }, { label: "About", href: "/about" }, { label: "Contact", href: "/contact" }],
   sections: {
     services: { eyebrow: "The signature services", title: "The stage is set for", accent: "anything." },
     collection: { eyebrow: "Made to move the room", title: "Find your", accent: "favourite pieces.", description: "A considered collection of lounge, dining and work-ready furniture for every kind of guest list." },

@@ -11,15 +11,49 @@ export const turnkeySolutions = [
   { title: "Mobile toilets", copy: "Portable washrooms delivered as part of the event setup." }
 ];
 
-export const projectGallery = [
-  { title: "BMW Golf Cup", category: "Brand & sports events", image: "/images/projects/page24_1.jpg", alt: "BMW Golf Cup event setup inside a clear-span marquee" },
-  { title: "Garnier", category: "Brand activation", image: "/images/projects/page26_2.jpg", alt: "Garnier branded glass-walled event pavilion" },
-  { title: "Vivo X200 Series", category: "Product launch", image: "/images/projects/page16_1.jpg", alt: "Vivo X200 Series launch pavilion" },
-  { title: "Hero MotoCorp", category: "Corporate event", image: "/images/projects/page21_1.jpg", alt: "Hero MotoCorp event pagoda installation" },
-  { title: "Microsoft Noida", category: "Corporate event", image: "/images/projects/page17_2.jpg", alt: "Microsoft Noida marquee and event stage" },
-  { title: "Fairmont Udaipur weddings", category: "Wedding infrastructure", image: "/images/weddings-udaipur/page31_2.jpg", alt: "Wedding reception setup at Udaipur" },
-  { title: "Dining area setups", category: "Guest experience", image: "/images/dining/page30_3.jpg", alt: "Dining tables arranged inside a clear-span marquee" },
-  { title: "A clear-span venue, ready for guests", category: "Turnkey installation", image: "/images/projects/page14_1.jpg", alt: "Glass-walled temporary event structure ready for guests" }
+export const projectGroups = ["All", "Corporate & conferences", "Launches & activations", "Sports & golf", "Weddings & social", "Hospitality & dining"] as const;
+export type ProjectGroup = Exclude<(typeof projectGroups)[number], "All">;
+
+export const projectGallery: { title: string; category: string; group: ProjectGroup; location?: string; image: string; alt: string }[] = [
+  { title: "Hero Women’s Indian Open 2024", category: "Media centre marquee", group: "Sports & golf", image: "/images/structures/page10_1-4k.jpg", alt: "Hero Women’s Indian Open 2024 media centre marquee with glass façade" },
+  { title: "Vivo X200 Series", category: "Product launch pavilion", group: "Launches & activations", image: "/images/projects/page16_1.jpg", alt: "Vivo X200 Series launch pavilion with black branded gable" },
+  { title: "Microsoft groundbreaking ceremony", category: "Corporate ceremony", group: "Corporate & conferences", location: "Noida", image: "/images/projects/page17_1.jpg", alt: "Microsoft groundbreaking ceremony marquee in Noida" },
+  { title: "BMW Golf Cup", category: "Hospitality lounge", group: "Sports & golf", location: "Gurugram, Delhi NCR", image: "/images/projects/page24_2.jpg", alt: "Glass-walled BMW Golf Cup hospitality marquee on a golf course" },
+  { title: "Porsche Macan showcase", category: "Vehicle launch", group: "Launches & activations", image: "/images/projects/page18_1.jpg", alt: "Porsche Macan and Taycan displayed inside a marquee" },
+  { title: "Garnier Green Science Lab", category: "Brand activation", group: "Launches & activations", location: "Delhi NCR", image: "/images/projects/page26_2.jpg", alt: "Garnier branded glass-walled activation pavilion" },
+  { title: "Zelestra solar milestone", category: "Corporate event", group: "Corporate & conferences", image: "/images/projects/page13_2.jpg", alt: "Zelestra branded marquee at a solar power site" },
+  { title: "IGWC 2025 conference", category: "Conference & dining", group: "Corporate & conferences", image: "/images/projects/page15_1.jpg", alt: "Conference dining marquee with blue and white table settings" },
+  { title: "Hero MotoCorp pagoda village", category: "Corporate hospitality", group: "Sports & golf", image: "/images/projects/page21_1.jpg", alt: "Row of branded Hero MotoCorp pagodas around a lawn" },
+  { title: "Adani golf hospitality", category: "Golf event", group: "Sports & golf", location: "Pan India", image: "/images/projects/page28_2.jpg", alt: "Hard-wall hospitality marquee beside a golf course" },
+  { title: "Glass-roof wedding marquee", category: "Wedding venue", group: "Weddings & social", image: "/images/projects/page14_1.jpg", alt: "Transparent-roof wedding marquee with draped interiors" },
+  { title: "Fairmont Udaipur", category: "Wedding infrastructure", group: "Weddings & social", location: "Udaipur", image: "/images/weddings-udaipur/page31_1.jpg", alt: "Glass-walled marquee on a lawn at Fairmont Udaipur" },
+  { title: "Wedding celebrations", category: "Wedding interiors", group: "Weddings & social", image: "/images/weddings/page32_1.jpg", alt: "Wedding dining area with draped ceiling and chandeliers" },
+  { title: "Social events", category: "Celebration venue", group: "Weddings & social", image: "/images/social-events/page33_1.jpg", alt: "Red draped celebration marquee with crystal chandeliers" },
+  { title: "Trident dining marquee", category: "Hotel dining setup", group: "Hospitality & dining", location: "Delhi NCR", image: "/images/dining/page30_2.jpg", alt: "Clear-roof dining marquee with stage at a Trident hotel" },
+  { title: "BMW 7 Series lounge", category: "Vehicle display & lounge", group: "Launches & activations", image: "/images/projects/page23_1.jpg", alt: "BMW cars on display beside a glass-walled lounge marquee" }
+];
+
+export const productRange = [
+  { title: "German marquees", copy: "Clear-span aluminium structures—no internal poles, up to 40 m wide.", image: "/images/structures/page09_2.jpg", alt: "Black branded German marquee with glass front" },
+  { title: "Pagodas", copy: "Peaked pavilions for entrances, stalls and hospitality.", image: "/images/projects/page21_1.jpg", alt: "Row of white pagodas with glass doors" },
+  { title: "Façades", copy: "Branded fronts with glazed entrances and canopies.", image: "/images/structures/page09_1.jpg", alt: "Marquee with a glass façade overlooking a flower garden" },
+  { title: "Cloth ceilings", copy: "Draped ceilings and lighting for a finished interior.", image: "/images/projects/page22_3.jpg", alt: "Draped cloth ceiling with chandeliers over dining tables" },
+  { title: "Hard wall system", copy: "Solid panel walls for a permanent-building finish.", image: "/images/structures/page12_1.jpg", alt: "Hard-wall marquee in front of a hotel" },
+  { title: "Glass walls & doors", copy: "Daylight-filled venues with full-height glass doors.", image: "/images/structures/page09_3.jpg", alt: "Glass-walled marquee on an open lawn" }
+];
+
+export const pagodaInventory = [
+  { size: "6 × 6 m", units: 20 },
+  { size: "5 × 5 m", units: 100 },
+  { size: "3 × 3 m", units: 40 }
+];
+
+export const clients = ["Hero MotoCorp", "BMW", "Microsoft", "Porsche", "vivo", "Garnier", "Adani", "Zelestra", "Fairmont", "Trident"];
+
+export const pillars = [
+  { n: "01", title: "Experience", copy: "15 years on the ground, 5 lakh+ sq ft delivered across 9 states." },
+  { n: "02", title: "Innovation", copy: "Imported marquees, pagodas and glass façades for modern venues." },
+  { n: "03", title: "Perfection", copy: "Designers, architects, project managers and technical experts on every build." }
 ];
 
 export const teamPhotos = [
@@ -30,11 +64,11 @@ export const teamPhotos = [
 ];
 
 export const installationSteps = [
-  { title: "Site preparation", image: "/images/installation/page35_1.jpg", alt: "Temporary structure site layout during installation" },
-  { title: "Frame assembly", image: "/images/installation/page35_2.jpg", alt: "Event structure frame being assembled by the installation crew" },
-  { title: "Roof & walling", image: "/images/installation/page35_3.jpg", alt: "Crew installing roof members on the marquee frame" },
-  { title: "Build in progress", image: "/images/installation/page36_1.jpg", alt: "Large marquee structure installation at an event site" },
-  { title: "Ready for handover", image: "/images/installation/page36_2.jpg", alt: "Clear Span Events installation team on site" }
+  { title: "Site preparation", copy: "Survey, levelling and layout marking to the approved plan.", image: "/images/installation/page35_1.jpg", alt: "Temporary structure site layout during installation" },
+  { title: "Frame assembly", copy: "Aluminium frames raised and anchored by our in-house crew.", image: "/images/installation/page35_2.jpg", alt: "Event structure frame being assembled by the installation crew" },
+  { title: "Roof & walling", copy: "Roof fabric, hard walls or glass panels fitted to spec.", image: "/images/installation/page35_3.jpg", alt: "Crew installing roof members on the marquee frame" },
+  { title: "Interiors & services", copy: "Flooring, power, AC and draping installed in sequence.", image: "/images/installation/page36_1.jpg", alt: "Large marquee structure installation at an event site" },
+  { title: "Handover & support", copy: "Final checks, walkthrough and on-site support during the event.", image: "/images/installation/page36_2.jpg", alt: "Clear Span Events installation team on site" }
 ];
 
 export const addOns = [

@@ -1,20 +1,43 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Truck } from "lucide-react";
-import { site } from "@/data/site";
+import { washroomFeatures } from "@/data/rentals";
 import Reveal from "./Reveal";
-import { RibbonDivider } from "./RibbonShapes";
 
-export default function WashroomShowcase() {
-  const photos = site.washrooms.images;
-  return <section id="washrooms" className="relative overflow-hidden bg-brand-midnight py-20 text-white md:py-28"><RibbonDivider dark/><div aria-hidden="true" className="pointer-events-none absolute -right-24 top-20 h-96 w-96 rounded-full bg-brand-sky/10 blur-[100px]"/><div className="site-container relative z-10 grid gap-12 lg:grid-cols-[1.05fr_.95fr] lg:items-center">
-    <Reveal><div className="grid h-[560px] grid-cols-6 grid-rows-6 gap-3 sm:h-[670px] sm:gap-4">
-      <div className="group relative col-span-4 row-span-6 overflow-hidden rounded-[2rem] border border-white/10"><Image src={photos[0].src} alt={photos[0].alt} fill sizes="(max-width: 1024px) 60vw, 42vw" className="object-cover transition duration-700 group-hover:scale-[1.035]"/><div className="absolute inset-0 bg-gradient-to-t from-brand-midnight/55 via-transparent to-transparent"/><span className="absolute bottom-4 left-4 rounded-full border border-white/20 bg-brand-midnight/40 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.16em] text-white/80 backdrop-blur-md">Real trailer interior</span></div>
-      <div className="group relative col-span-2 row-span-3 overflow-hidden rounded-[1.5rem] border border-white/10"><Image src={photos[1].src} alt={photos[1].alt} fill sizes="(max-width: 1024px) 32vw, 20vw" className="object-cover transition duration-700 group-hover:scale-[1.06]"/></div>
-      <div className="group relative col-span-2 row-span-3 overflow-hidden rounded-[1.5rem] border border-white/10"><Image src={photos[3].src} alt={photos[3].alt} fill sizes="(max-width: 1024px) 32vw, 20vw" className="object-cover transition duration-700 group-hover:scale-[1.06]"/></div>
-    </div></Reveal>
-    <Reveal delay={.1}><div className="max-w-xl"><p className="eyebrow !text-brand-amber">A little luxury, wherever you are</p><h2 className="mt-4 font-display text-[2.9rem] font-medium leading-[1.02] tracking-[-.045em] md:text-[3.8rem]">{site.washrooms.title}</h2><p className="mt-5 text-sm leading-7 text-white/65 md:text-base">{site.washrooms.intro}</p><ul className="mt-7 grid gap-3 sm:grid-cols-2">{site.washrooms.features.map(feature => <li key={feature} className="flex items-start gap-3 text-sm text-white/82"><span className="mt-0.5 rounded-full bg-brand-sky/15 p-1 text-brand-sky"><Check size={13}/></span>{feature}</li>)}</ul><Link href="#contact" className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-orange to-brand-amber px-6 py-3.5 text-sm font-bold text-brand-midnight transition hover:-translate-y-0.5">Explore Washrooms <ArrowRight size={16}/></Link>
-      <div className="mt-10 grid grid-cols-[.7fr_1.3fr] overflow-hidden rounded-2xl border border-white/15 bg-white/[.055] p-2 backdrop-blur"><div className="relative min-h-[112px] overflow-hidden rounded-xl"><Image src={site.washrooms.truckFront} alt="Dedicated vehicle ready to deliver washroom facilities" fill sizes="(max-width: 768px) 35vw, 180px" className="object-cover"/></div><div className="relative min-h-[112px] overflow-hidden rounded-xl"><Image src={site.washrooms.truckSide} alt="Side view of Clear Span dedicated washroom transport vehicle" fill sizes="(max-width: 768px) 55vw, 300px" className="object-cover"/></div><div className="col-span-2 flex items-center gap-2 px-2 pt-3 text-[10px] font-bold uppercase tracking-[.15em] text-white/75"><Truck size={15} className="text-brand-amber"/> We deliver to your venue</div></div>
-    </div></Reveal>
-  </div></section>;
+const photos = [
+  { src: "/images/washroom-interior-2.jpg", alt: "Washroom basin with backlit mirror and air-conditioner by the entrance" },
+  { src: "/images/washroom-interior-3.jpg", alt: "Twin basins and wooden partitions inside the washroom trailer" },
+  { src: "/images/washroom-western-toilet-2.jpg", alt: "Western toilet cabin with wood-panelled walls" }
+];
+
+export default function WashroomShowcase({ compact = false }: { compact?: boolean }) {
+  const [hero, second, third] = photos;
+  return <section id="washrooms" className="relative overflow-hidden bg-brand-midnight py-20 text-white md:py-28">
+    <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-10 h-[28rem] w-[28rem] rounded-full bg-brand-orange/10 blur-[120px]" />
+    <div className="site-container relative grid gap-12 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-16">
+      <Reveal><div className="grid h-[480px] grid-cols-5 grid-rows-2 gap-3 sm:h-[600px] sm:gap-4">
+        <div className="relative col-span-3 row-span-2 overflow-hidden rounded-[1.5rem] ring-1 ring-white/10"><Image src={hero.src} alt={hero.alt} fill sizes="(max-width: 1024px) 55vw, 32vw" className="object-cover" /><span className="absolute bottom-4 left-4 rounded-full bg-[#041832]/60 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md">Actual trailer interior</span></div>
+        <div className="relative col-span-2 overflow-hidden rounded-[1.25rem] ring-1 ring-white/10"><Image src={second.src} alt={second.alt} fill sizes="(max-width: 1024px) 38vw, 22vw" className="object-cover" /></div>
+        <div className="relative col-span-2 overflow-hidden rounded-[1.25rem] ring-1 ring-white/10"><Image src={third.src} alt={third.alt} fill sizes="(max-width: 1024px) 38vw, 22vw" className="object-cover" /></div>
+      </div></Reveal>
+
+      <Reveal delay={.08}><div>
+        <p className="text-xs font-bold uppercase tracking-[.2em] text-brand-amber">Luxury portable washrooms</p>
+        <h2 className="mt-4 font-display text-4xl font-medium leading-[1.05] tracking-[-.035em] sm:text-5xl lg:text-[3.4rem]">Hotel-grade washrooms, <span className="italic text-brand-amber">at any venue.</span></h2>
+        <p className="mt-5 max-w-lg text-base leading-7 text-white/70">Convenient, clean washroom facilities for guests at every event—delivered and looked after by our team.</p>
+        <ul className="mt-8 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+          {washroomFeatures.map(feature => <li key={feature.title} className="flex gap-3">
+            <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-orange/20 text-brand-amber"><Check size={14} aria-hidden="true" /></span>
+            <span><span className="block text-sm font-semibold text-white">{feature.title}</span><span className="mt-0.5 block text-sm leading-6 text-white/60">{feature.copy}</span></span>
+          </li>)}
+        </ul>
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          {compact
+            ? <Link href="/washrooms" className="btn-primary group">Explore washrooms <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></Link>
+            : <Link href="#contact" className="btn-primary group">Book washrooms <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></Link>}
+          <span className="inline-flex items-center gap-2 text-sm text-white/65"><Truck size={17} aria-hidden="true" className="text-brand-amber" /> Delivered on our own vehicle</span>
+        </div>
+      </div></Reveal>
+    </div>
+  </section>;
 }

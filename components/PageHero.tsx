@@ -1,8 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronRight, Phone } from "lucide-react";
 import Reveal from "./Reveal";
 
-export default function PageHero({ eyebrow, title, copy, image, alt }: { eyebrow: string; title: string; copy: string; image: string; alt: string }) {
-  return <section className="relative overflow-hidden bg-brand-warm py-14 md:py-20"><div className="site-container grid items-center gap-10 lg:grid-cols-[1fr_.9fr]"><Reveal><div className="max-w-2xl"><p className="eyebrow">{eyebrow}</p><h1 className="mt-4 font-display text-4xl leading-[1.03] tracking-[-.045em] text-brand-midnight sm:text-5xl lg:text-6xl">{title}</h1><p className="mt-5 max-w-xl text-base leading-7 text-slate-600">{copy}</p><Link href="/contact" className="mt-7 inline-flex items-center gap-2 rounded-full bg-brand-orange px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#dc5d0d]">Plan your structure <ArrowRight size={16}/></Link></div></Reveal><Reveal delay={.12}><div className="relative h-[280px] overflow-hidden rounded-[2rem] shadow-card sm:h-[380px]"><Image src={image} alt={alt} fill sizes="(max-width: 1024px) 90vw, 45vw" className="object-cover"/><div className="absolute inset-0 bg-gradient-to-t from-brand-midnight/30 to-transparent"/></div></Reveal></div></section>;
+export default function PageHero({ crumb, eyebrow, title, copy, image, alt }: { crumb: string; eyebrow: string; title: string; copy: string; image: string; alt: string }) {
+  return <section className="relative isolate overflow-hidden bg-brand-midnight text-white">
+    <Image src={image} alt={alt} fill priority sizes="100vw" className="-z-20 object-cover" />
+    <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(4,24,50,.93)_0%,rgba(4,24,50,.78)_45%,rgba(4,24,50,.3)_100%)]" />
+    <div className="site-container flex min-h-[440px] flex-col justify-center py-16 md:min-h-[520px] md:py-20">
+      <Reveal className="max-w-3xl">
+        <nav aria-label="Breadcrumb"><ol className="flex items-center gap-1.5 text-xs font-semibold text-white/60"><li><Link href="/" className="transition-colors hover:text-white">Home</Link></li><li aria-hidden="true"><ChevronRight size={13} /></li><li aria-current="page" className="text-white">{crumb}</li></ol></nav>
+        <p className="mt-8 text-xs font-bold uppercase tracking-[.2em] text-brand-amber">{eyebrow}</p>
+        <h1 className="mt-3 font-display text-[2.4rem] font-medium leading-[1.05] tracking-[-.035em] sm:text-5xl lg:text-[3.9rem]">{title}</h1>
+        <p className="mt-5 max-w-xl text-base leading-7 text-white/80 md:text-lg md:leading-8">{copy}</p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link href="/contact" className="btn-primary group">Get a quote <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></Link>
+          <a href="tel:+919310091706" className="btn-glass"><Phone size={16} aria-hidden="true" /> +91 93100 91706</a>
+        </div>
+      </Reveal>
+    </div>
+  </section>;
 }

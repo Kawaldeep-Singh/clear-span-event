@@ -14,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={`${inter.variable} ${playfair.variable} font-body antialiased`}><SmoothScrollProvider>{children}</SmoothScrollProvider></body></html>;
+  return <html lang="en"><body id="top" className={`${inter.variable} ${playfair.variable} font-body antialiased`}><SmoothScrollProvider>{children}</SmoothScrollProvider></body></html>;
 }

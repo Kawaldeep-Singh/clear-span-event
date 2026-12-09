@@ -11,8 +11,21 @@ body { margin: 0; background: #faf7f2; color: #475569; font-family: var(--font-i
 .section-pad { padding-block: 5rem; }
 .eyebrow { color: #f26a10; font-size: .7rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
 .section-title { color: #0b4a8f; font-family: var(--font-playfair), Georgia, serif; font-size: clamp(2.4rem, 4.2vw, 4.1rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.02; }
+.lead { color: #475569; font-size: 1rem; line-height: 1.75; }
+@media (min-width: 768px) { .lead { font-size: 1.0625rem; } }
+
+@layer components {
+  .btn { @apply inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition duration-200 ease-out; }
+  .btn-primary { @apply btn bg-brand-orange text-white shadow-[0_10px_24px_rgba(242,106,16,.28)] hover:-translate-y-0.5 hover:bg-[#dc5d0d]; }
+  .btn-dark { @apply btn bg-brand-midnight text-white hover:-translate-y-0.5 hover:bg-brand-navy; }
+  .btn-outline { @apply btn border border-brand-midnight/15 bg-white text-brand-midnight hover:border-brand-midnight/40; }
+  .btn-glass { @apply btn border border-white/30 bg-white/10 text-white backdrop-blur-md hover:bg-white/20; }
+  .chip { @apply inline-flex min-h-[40px] cursor-pointer items-center rounded-full border px-4 text-sm font-semibold transition duration-200; }
+}
+
 .photo-warm { background: radial-gradient(ellipse at 50% 45%, rgba(255,194,14,.18), transparent 55%), #fffdfa; }
-.marquee-track { animation: marquee 56s linear infinite reverse; will-change: transform; }
+@keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee-scroll 48s linear infinite; will-change: transform; }
 .marquee-track:hover { animation-play-state: paused; }
 .outline-number { color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.34); }
 .hero-card-shadow { box-shadow: 0 26px 70px rgba(0,0,0,.32); }

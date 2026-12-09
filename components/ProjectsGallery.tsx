@@ -1,17 +1,30 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, X } from "lucide-react";
-import { projectGallery } from "@/data/infrastructure";
+import { ArrowLeft, ArrowRight, MapPin, Maximize2, X } from "lucide-react";
+import { projectGallery, projectGroups } from "@/data/infrastructure";
 import Reveal from "./Reveal";
 
+type Group = (typeof projectGroups)[number];
+
 export default function ProjectsGallery({ limit }: { limit?: number }) {
-  const items = limit ? projectGallery.slice(0, limit) : projectGallery;
+  const [group, setGroup] = useState<Group>("All");
   const [active, setActive] = useState<number | null>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
+  const showFilters = !limit;
+
+  const items = useMemo(() => {
+    const list = group === "All" ? projectGallery : projectGallery.filter(item => item.group === group);
+    return limit ? list.slice(0, limit) : list;
+  }, [group, limit]);
   const current = active === null ? null : items[active];
+
   useEffect(() => {
     if (active === null) return;
+    closeRef.current?.focus();
     const key = (event: KeyboardEvent) => {
       if (event.key === "Escape") setActive(null);
       if (event.key === "ArrowRight") setActive(index => index === null ? null : (index + 1) % items.length);
@@ -21,8 +34,55 @@ export default function ProjectsGallery({ limit }: { limit?: number }) {
     return () => window.removeEventListener("keydown", key);
   }, [active, items.length]);
 
-  return <section id="projects" className="bg-white py-20 md:py-28"><div className="site-container"><Reveal><div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end"><div className="max-w-3xl"><p className="eyebrow">Built for real-world moments</p><h2 className="section-title mt-4">Projects that <span className="italic text-brand-orange">make an impression.</span></h2><p className="mt-4 text-sm leading-7 text-slate-600">From brand launches and corporate gatherings to weddings and dining environments.</p></div><p className="text-xs font-semibold text-slate-500">Select a project to view it</p></div></Reveal>
-    <div className="columns-1 gap-4 sm:columns-2 xl:columns-3">{items.map((item,index)=><Reveal key={item.title} delay={Math.min(index*.04,.2)}><button type="button" onClick={()=>setActive(index)} className="group relative mb-4 block w-full break-inside-avoid overflow-hidden rounded-[1.5rem] bg-brand-warm text-left shadow-sm focus-visible:outline-brand-sky"><div className={`relative ${index%4===0?"h-[360px]":index%3===0?"h-[300px]":"h-[245px]"}`}><Image src={item.image} alt={item.alt} fill sizes="(max-width: 640px) 90vw, (max-width: 1280px) 45vw, 30vw" className="object-cover transition duration-700 group-hover:scale-[1.045]"/><div className="absolute inset-0 bg-gradient-to-t from-brand-midnight/90 via-transparent to-transparent opacity-90"/><div className="absolute bottom-0 p-5 text-white"><span className="text-[9px] font-extrabold uppercase tracking-[.16em] text-brand-amber">{item.category}</span><h3 className="mt-1.5 font-display text-2xl">{item.title}</h3></div></div></button></Reveal>)}</div>
-    <AnimatePresence>{current && <motion.div data-lenis-prevent role="dialog" aria-modal="true" aria-label={`${current.title} project image`} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} className="fixed inset-0 z-[120] flex items-center justify-center bg-brand-midnight/95 p-4 sm:p-8" onClick={()=>setActive(null)}><button type="button" aria-label="Close project image" className="absolute right-5 top-5 z-10 rounded-full bg-white/10 p-3 text-white hover:bg-white/20" onClick={()=>setActive(null)}><X/></button><button type="button" aria-label="Previous project" className="absolute left-3 top-1/2 z-10 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 sm:left-8" onClick={event=>{event.stopPropagation();setActive(index=>index===null?null:(index-1+items.length)%items.length);}}><ArrowLeft/></button><div className="relative h-[78vh] w-full max-w-6xl" onClick={event=>event.stopPropagation()}><Image src={current.image} alt={current.alt} fill sizes="95vw" className="object-contain"/><div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-midnight/90 to-transparent px-4 pb-3 pt-14 text-center"><p className="text-[10px] font-bold uppercase tracking-[.18em] text-brand-amber">{current.category}</p><h3 className="mt-1 font-display text-2xl text-white">{current.title}</h3></div></div><button type="button" aria-label="Next project" className="absolute right-3 top-1/2 z-10 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 sm:right-8" onClick={event=>{event.stopPropagation();setActive(index=>index===null?null:(index+1)%items.length);}}><ArrowRight/></button></motion.div>}</AnimatePresence>
-    </div></section>;
+  useEffect(() => { if (active === null) opener.current?.focus(); }, [active]);
+
+  return <section id="projects" className="bg-white py-20 md:py-28"><div className="site-container">
+    <Reveal><div className="mb-10 grid gap-6 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
+      <div><p className="eyebrow">Selected work</p><h2 className="section-title mt-4">Projects that <span className="italic text-brand-orange">make an impression.</span></h2></div>
+      <p className="lead max-w-xl lg:justify-self-end">Product launches, golf championships, corporate ceremonies and weddings—built for brands that can’t afford a second take.</p>
+    </div></Reveal>
+
+    {showFilters && <div role="group" aria-label="Filter projects" className="-mx-[5vw] mb-8 flex gap-2 overflow-x-auto px-[5vw] pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+      {projectGroups.map(name => {
+        const selected = name === group;
+        return <button key={name} type="button" aria-pressed={selected} onClick={() => { setGroup(name); setActive(null); }} className={`chip shrink-0 ${selected ? "border-brand-midnight bg-brand-midnight text-white" : "border-brand-midnight/15 bg-white text-brand-midnight hover:border-brand-midnight/40"}`}>{name}</button>;
+      })}
+    </div>}
+
+    <motion.ul layout className="grid auto-rows-[260px] gap-4 sm:grid-cols-2 lg:auto-rows-[240px] lg:grid-cols-3">
+      <AnimatePresence initial={false}>
+        {items.map((item, index) => {
+          const featured = index === 0;
+          return <motion.li layout key={item.title} initial={{ opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .97 }} transition={{ duration: .25 }} className={featured ? "sm:col-span-2 lg:row-span-2" : ""}>
+            <button type="button" onClick={event => { opener.current = event.currentTarget; setActive(index); }} className="group relative block h-full w-full overflow-hidden rounded-[1.4rem] bg-brand-midnight text-left">
+              <Image src={item.image} alt={item.alt} fill sizes={featured ? "(max-width: 1024px) 90vw, 62vw" : "(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"} className="scale-[1.03] object-cover transition duration-700 group-hover:scale-[1.07]" />
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#041832]/95 via-[#041832]/45 via-35% to-transparent" />
+              <span aria-hidden="true" className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white opacity-0 backdrop-blur-md transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"><Maximize2 size={16} /></span>
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white md:p-6">
+                <span className="text-[11px] font-bold uppercase tracking-[.14em] text-brand-amber">{item.category}</span>
+                <h3 className={`mt-1.5 font-display font-semibold leading-tight ${featured ? "text-2xl md:text-[2rem]" : "text-xl"}`}>{item.title}</h3>
+                {item.location && <p className="mt-2 flex items-center gap-1.5 text-xs text-white/70"><MapPin size={13} aria-hidden="true" />{item.location}</p>}
+              </div>
+            </button>
+          </motion.li>;
+        })}
+      </AnimatePresence>
+    </motion.ul>
+
+    {limit && <div className="mt-10 text-center"><Link href="/projects" className="btn-outline group">View all projects <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></Link></div>}
+
+    <AnimatePresence>{current && <motion.div data-lenis-prevent role="dialog" aria-modal="true" aria-label={`${current.title} project image`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[120] flex items-center justify-center bg-[#041832]/95 p-4 sm:p-8" onClick={() => setActive(null)}>
+      <button ref={closeRef} type="button" aria-label="Close project image" className="absolute right-5 top-5 z-10 grid h-12 w-12 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" onClick={() => setActive(null)}><X /></button>
+      {items.length > 1 && <button type="button" aria-label="Previous project" className="absolute left-3 top-1/2 z-10 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 sm:left-8" onClick={event => { event.stopPropagation(); setActive(index => index === null ? null : (index - 1 + items.length) % items.length); }}><ArrowLeft /></button>}
+      <div className="relative h-[78vh] w-full max-w-6xl" onClick={event => event.stopPropagation()}>
+        <Image src={current.image} alt={current.alt} fill sizes="95vw" className="object-contain" />
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#041832]/90 to-transparent px-4 pb-4 pt-14 text-center">
+          <p className="text-[11px] font-bold uppercase tracking-[.16em] text-brand-amber">{current.category}{current.location ? ` · ${current.location}` : ""}</p>
+          <h3 className="mt-1 font-display text-2xl text-white">{current.title}</h3>
+          <p className="mt-1 text-xs text-white/55 tabular-nums">{(active ?? 0) + 1} / {items.length}</p>
+        </div>
+      </div>
+      {items.length > 1 && <button type="button" aria-label="Next project" className="absolute right-3 top-1/2 z-10 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 sm:right-8" onClick={event => { event.stopPropagation(); setActive(index => index === null ? null : (index + 1) % items.length); }}><ArrowRight /></button>}
+    </motion.div>}</AnimatePresence>
+  </div></section>;
 }

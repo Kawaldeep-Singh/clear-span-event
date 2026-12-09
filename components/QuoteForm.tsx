@@ -1,28 +1,92 @@
 "use client";
 import { useState } from "react";
-import type { FormEvent } from "react";
-import { CheckCircle2 } from "lucide-react";
-import { eventTypes, marqueeSizes, quoteAddOns } from "@/data/infrastructure";
+import type { FormEvent, ReactNode } from "react";
+import { ArrowRight, Check, CheckCircle2, ChevronDown, X } from "lucide-react";
+import { readEnquiry, useEnquiryItems, writeEnquiry } from "./Enquiry";
+import { contacts, eventTypes, marqueeSizes, pagodaInventory, quoteAddOns } from "@/data/infrastructure";
 
-const inputClass = "mt-2 w-full rounded-xl border border-brand-midnight/10 bg-white px-4 py-3.5 text-sm font-normal text-slate-800 placeholder:text-slate-400 focus:border-brand-sky focus:outline-none";
+const control = "h-12 w-full rounded-xl border border-brand-midnight/[.12] bg-[#FBFAF8] px-3.5 text-base text-slate-800 transition placeholder:text-slate-400 hover:border-brand-midnight/25 focus:border-brand-navy focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-navy/10 sm:text-sm";
+const sizes = [...marqueeSizes.map(size => `Marquee ${size}`), ...pagodaInventory.map(item => `Pagoda ${item.size}`), "Not sure yet"];
+
+function Field({ label, required, className = "", children }: { label: string; required?: boolean; className?: string; children: ReactNode }) {
+  return <label className={`block ${className}`}>
+    <span className="mb-1.5 block text-[13px] font-semibold text-brand-midnight">{label}{required && <span aria-hidden="true" className="text-brand-orange"> *</span>}</span>
+    {children}
+  </label>;
+}
+
+function Select({ name, placeholder, options, required }: { name: string; placeholder: string; options: string[]; required?: boolean }) {
+  const [value, setValue] = useState("");
+  return <span className="relative block">
+    <select name={name} required={required} value={value} onChange={event => setValue(event.target.value)} className={`${control} cursor-pointer appearance-none pr-10 ${value ? "" : "!text-slate-400"}`}>
+      <option value="" disabled>{placeholder}</option>
+      {options.map(option => <option key={option} className="text-slate-800">{option}</option>)}
+    </select>
+    <ChevronDown size={17} aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+  </span>;
+}
+
 export default function QuoteForm() {
-  const [sent,setSent] = useState(false);
-  function submit(event:FormEvent<HTMLFormElement>) { event.preventDefault(); if (!event.currentTarget.reportValidity()) return; setSent(true); event.currentTarget.reset(); }
-  return <form onSubmit={submit} className="rounded-[2rem] border border-brand-midnight/8 bg-brand-warm p-6 shadow-card md:p-9">
-    <div className="grid gap-4 sm:grid-cols-2">
-      <label className="text-xs font-bold text-brand-midnight">Name<input name="name" autoComplete="name" required placeholder="Your name" className={inputClass}/></label>
-      <label className="text-xs font-bold text-brand-midnight">Phone<input name="phone" type="tel" autoComplete="tel" required pattern="[0-9+() .-]{8,}" placeholder="+91" className={inputClass}/></label>
-      <label className="text-xs font-bold text-brand-midnight">Email<input name="email" type="email" autoComplete="email" required placeholder="you@company.com" className={inputClass}/></label>
-      <label className="text-xs font-bold text-brand-midnight">Event type<select name="eventType" required defaultValue="" className={inputClass}><option value="" disabled>Select event type</option>{eventTypes.map(type=><option key={type}>{type}</option>)}</select></label>
-      <label className="text-xs font-bold text-brand-midnight">Marquee size<select name="marqueeSize" required defaultValue="" className={inputClass}><option value="" disabled>Select a marquee size</option>{[...marqueeSizes,...["Pagoda 3 × 3 mtr","Pagoda 5 × 5 mtr","Pagoda 6 × 6 mtr","Not sure yet"]].map(size=><option key={size}>{size}</option>)}</select></label>
-      <label className="text-xs font-bold text-brand-midnight">Event city<input name="city" required autoComplete="address-level2" placeholder="City" className={inputClass}/></label>
-      <label className="text-xs font-bold text-brand-midnight">Event start date<input name="startDate" required type="date" className={inputClass}/></label>
-      <label className="text-xs font-bold text-brand-midnight">Event end date<input name="endDate" required type="date" className={inputClass}/></label>
-      <fieldset className="sm:col-span-2"><legend className="text-xs font-bold text-brand-midnight">Turnkey add-ons</legend><div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{quoteAddOns.map(item=><label key={item} className="flex items-center gap-2.5 rounded-xl border border-brand-midnight/8 bg-white px-3 py-3 text-xs font-medium text-slate-700"><input type="checkbox" name="addOns" value={item} className="h-4 w-4 accent-[#F26A10]"/>{item}</label>)}</div></fieldset>
-      <label className="text-xs font-bold text-brand-midnight sm:col-span-2">Message<textarea name="message" rows={4} placeholder="Tell us about the site, guest count or event plan…" className={`${inputClass} resize-y`}/></label>
+  const [sent, setSent] = useState(false);
+  const shortlist = useEnquiryItems();
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!event.currentTarget.reportValidity()) return;
+    setSent(true);
+    event.currentTarget.reset();
+    writeEnquiry([]);
+  }
+
+  if (sent) return <div role="status" className="flex h-full min-h-[360px] flex-col items-center justify-center text-center">
+    <span className="grid h-14 w-14 place-items-center rounded-full bg-green-50 text-green-600"><CheckCircle2 size={28} aria-hidden="true" /></span>
+    <h3 className="mt-5 font-display text-2xl font-semibold text-brand-midnight">Thanks—your brief is ready.</h3>
+    <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600">To confirm the enquiry, call {contacts[0].name} at <a href={`tel:${contacts[0].tel}`} className="font-semibold text-brand-midnight underline underline-offset-2">{contacts[0].phone}</a>.</p>
+    <button type="button" onClick={() => setSent(false)} className="btn-outline mt-6">Send another enquiry</button>
+  </div>;
+
+  return <form onSubmit={submit}>
+    <div className="flex items-baseline justify-between gap-4">
+      <h3 className="font-display text-xl font-semibold text-brand-midnight sm:text-2xl">Your event brief</h3>
+      <p className="text-xs text-slate-500"><span className="text-brand-orange">*</span> Required</p>
     </div>
-    <button type="submit" className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-orange px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#da5a06]">Request a quote <span aria-hidden="true">↗</span></button>
-    {sent&&<p role="status" className="mt-4 flex items-center gap-2 text-sm font-semibold text-green-700"><CheckCircle2 size={17}/> Thanks—your details are ready. Call us directly to confirm the project enquiry.</p>}
-    <p className="mt-3 text-[10px] leading-5 text-slate-500">This website form is a front-end demo and is not connected to an inbox yet. For a direct enquiry, call Narender Rathore at +91 93100 91706.</p>
+
+    <div className="mt-5 grid gap-x-4 gap-y-4 sm:grid-cols-2 xl:grid-cols-3">
+      <Field label="Name" required><input name="name" autoComplete="name" required placeholder="Your full name" className={control} /></Field>
+      <Field label="Phone" required><input name="phone" type="tel" inputMode="tel" autoComplete="tel" required pattern="[0-9+() .\-]{8,}" placeholder="+91 98765 43210" className={control} /></Field>
+      <Field label="Email" className="sm:col-span-2 xl:col-span-1"><input name="email" type="email" autoComplete="email" placeholder="you@company.com" className={control} /></Field>
+      <Field label="Event type" required><Select name="eventType" required placeholder="Select type" options={eventTypes} /></Field>
+      <Field label="Structure size"><Select name="structureSize" placeholder="Select size" options={sizes} /></Field>
+      <Field label="City" required><input name="city" required autoComplete="address-level2" placeholder="Event city" className={control} /></Field>
+      <Field label="Start date" required><input name="startDate" required type="date" className={control} /></Field>
+      <Field label="End date"><input name="endDate" type="date" className={control} /></Field>
+      <Field label="Guests (approx.)"><input name="guests" type="number" inputMode="numeric" min={1} placeholder="e.g. 300" className={control} /></Field>
+    </div>
+
+    <fieldset className="mt-5">
+      <legend className="mb-2 text-[13px] font-semibold text-brand-midnight">Add-ons <span className="font-normal text-slate-500">(optional)</span></legend>
+      <div className="flex flex-wrap gap-2">
+        {quoteAddOns.map(item => <label key={item} className="relative cursor-pointer">
+          <input type="checkbox" name="addOns" value={item} className="peer sr-only" />
+          <span className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-brand-midnight/[.12] bg-white px-3.5 text-[13px] font-medium text-slate-700 transition hover:border-brand-midnight/30 peer-checked:border-brand-orange peer-checked:bg-[#FFF4E9] peer-checked:text-brand-midnight peer-focus-visible:ring-4 peer-focus-visible:ring-brand-navy/15 [&>svg]:hidden peer-checked:[&>svg]:block">
+            <Check size={14} aria-hidden="true" className="text-brand-orange" />{item}
+          </span>
+        </label>)}
+      </div>
+    </fieldset>
+
+    {shortlist.length > 0 && <fieldset className="mt-5 rounded-2xl bg-[#FFF8F1] p-4 ring-1 ring-brand-orange/20">
+      <legend className="sr-only">Shortlisted items</legend>
+      <p className="text-[13px] font-semibold text-brand-midnight">Shortlisted items <span className="font-normal text-slate-500">({shortlist.length})</span></p>
+      <input type="hidden" name="shortlist" value={shortlist.join(", ")} />
+      <ul className="mt-2.5 flex flex-wrap gap-2">{shortlist.map(item => <li key={item} className="inline-flex items-center gap-0.5 rounded-full bg-white py-0.5 pl-3 pr-0.5 text-xs font-semibold text-brand-midnight ring-1 ring-brand-orange/30">{item}<button type="button" aria-label={`Remove ${item}`} onClick={() => writeEnquiry(readEnquiry().filter(name => name !== item))} className="grid h-8 w-8 place-items-center rounded-full text-slate-500 hover:bg-brand-warm hover:text-brand-midnight"><X size={13} /></button></li>)}</ul>
+    </fieldset>}
+
+    <Field label="Message" className="mt-5"><textarea name="message" rows={3} placeholder="Site details, layout ideas or anything else we should know…" className={`${control} h-auto min-h-[96px] resize-y py-3`} /></Field>
+
+    <div className="mt-6 flex flex-col-reverse gap-4 border-t border-brand-midnight/[.08] pt-5 sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-xs leading-5 text-slate-500 sm:max-w-sm">This form isn’t connected to an inbox yet. For a direct enquiry, call <a href={`tel:${contacts[0].tel}`} className="font-semibold text-brand-midnight">{contacts[0].phone}</a>.</p>
+      <button type="submit" className="btn-primary group w-full shrink-0 px-7 sm:w-auto">Request a quote <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></button>
+    </div>
   </form>;
 }
