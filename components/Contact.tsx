@@ -22,15 +22,15 @@ export default function Contact() {
 
             <ul className="mt-7 space-y-4 border-t border-white/10 pt-6 text-sm">
               {contacts.map(contact => <li key={contact.name}><a href={`tel:${contact.tel}`} className="group flex items-center gap-3">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[.07] text-brand-amber"><Phone size={15} aria-hidden="true" /></span>
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[.07] text-brand-amber transition duration-300 group-hover:bg-brand-orange group-hover:text-white"><Phone size={15} aria-hidden="true" /></span>
                 <span><span className="block font-semibold tabular-nums transition-colors group-hover:text-brand-amber">{contact.phone}</span><span className="block text-xs text-white/55">{contact.name}</span></span>
               </a></li>)}
               <li><a href={`mailto:${site.contact.email}`} className="group flex items-center gap-3">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[.07] text-brand-amber"><Mail size={15} aria-hidden="true" /></span>
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[.07] text-brand-amber transition duration-300 group-hover:bg-brand-orange group-hover:text-white"><Mail size={15} aria-hidden="true" /></span>
                 <span className="break-all font-semibold transition-colors group-hover:text-brand-amber">{site.contact.email}</span>
               </a></li>
               <li className="flex items-start gap-3">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[.07] text-brand-amber"><MapPin size={15} aria-hidden="true" /></span>
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[.07] text-brand-amber transition duration-300 group-hover:bg-brand-orange group-hover:text-white"><MapPin size={15} aria-hidden="true" /></span>
                 <span className="text-[13px] leading-5 text-white/70">{companyAddress}</span>
               </li>
             </ul>

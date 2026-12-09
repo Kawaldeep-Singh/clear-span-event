@@ -17,10 +17,10 @@ export default function InstallationProcess() {
             <Image src={step.image} alt={step.alt} fill sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 18vw" className="object-cover transition duration-700 group-hover:scale-[1.05]" />
           </div>
           <div className="mt-5 flex items-center gap-3">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-orange text-xs font-bold tabular-nums">0{index + 1}</span>
-            <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-white/30 to-transparent" />
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-orange text-xs font-bold tabular-nums transition duration-300 group-hover:scale-110 group-hover:shadow-[0_0_0_6px_rgba(242,106,16,.22)]">0{index + 1}</span>
+            <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-white/30 to-transparent transition-colors duration-500 group-hover:from-brand-amber" />
           </div>
-          <h3 className="mt-4 text-base font-semibold">{step.title}</h3>
+          <h3 className="mt-4 text-base font-semibold transition-colors duration-300 group-hover:text-brand-amber">{step.title}</h3>
           <p className="mt-1.5 text-sm leading-6 text-white/65">{step.copy}</p>
         </Reveal></li>)}
       </ol>

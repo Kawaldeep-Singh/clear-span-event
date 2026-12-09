@@ -54,7 +54,7 @@ export default function RentalCatalogue({ id, eyebrow, title, accent, descriptio
                 <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-brand-midnight shadow-sm backdrop-blur">{item.category}</span>
               </div>
               <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-display text-lg font-semibold leading-snug text-brand-midnight">{item.name}</h3>
+                <h3 className="font-display text-lg font-semibold leading-snug text-brand-midnight transition-colors duration-300 group-hover:text-brand-orange">{item.name}</h3>
                 {item.stock && <p className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500"><Package size={13} aria-hidden="true" />{item.stock} available</p>}
                 <div className="mt-auto flex items-end justify-between gap-3 pt-5">
                   {item.price
@@ -62,8 +62,8 @@ export default function RentalCatalogue({ id, eyebrow, title, accent, descriptio
                       ? <p className="leading-tight"><span className="block font-display text-lg font-semibold tabular-nums text-brand-midnight">{item.price}</span><span className="text-[11px] text-slate-500">{item.unit}</span></p>
                       : <p className="text-xs font-semibold text-slate-500">Price on request</p>
                     : <p className="text-xs font-semibold text-slate-500">Quote on request</p>}
-                  <button type="button" onClick={() => toggle(item.name)} aria-pressed={added} aria-label={added ? `Remove ${item.name} from enquiry` : `Add ${item.name} to enquiry`} className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full px-3.5 text-xs font-bold transition ${added ? "bg-brand-orange text-white" : "bg-brand-warm text-brand-midnight ring-1 ring-brand-midnight/10 hover:bg-brand-midnight hover:text-white"}`}>
-                    {added ? <><Check size={14} aria-hidden="true" /> Added</> : <><Plus size={14} aria-hidden="true" /> Enquire</>}
+                  <button type="button" onClick={() => toggle(item.name)} aria-pressed={added} aria-label={added ? `Remove ${item.name} from enquiry` : `Add ${item.name} to enquiry`} className={`group/btn inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full px-3.5 text-xs font-bold transition active:scale-95 ${added ? "bg-brand-orange text-white" : "bg-brand-warm text-brand-midnight ring-1 ring-brand-midnight/10 hover:bg-brand-midnight hover:text-white"}`}>
+                    {added ? <><Check size={14} aria-hidden="true" className="pop" /> Added</> : <><Plus size={14} aria-hidden="true" className="transition-transform duration-300 group-hover/btn:rotate-90" /> Enquire</>}
                   </button>
                 </div>
               </div>

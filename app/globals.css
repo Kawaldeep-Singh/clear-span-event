@@ -15,18 +15,37 @@ body { margin: 0; background: #faf7f2; color: #475569; font-family: var(--font-i
 @media (min-width: 768px) { .lead { font-size: 1.0625rem; } }
 
 @layer components {
-  .btn { @apply inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition duration-200 ease-out; }
-  .btn-primary { @apply btn bg-brand-orange text-white shadow-[0_10px_24px_rgba(242,106,16,.28)] hover:-translate-y-0.5 hover:bg-[#dc5d0d]; }
+  .btn { @apply inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition duration-200 ease-out active:scale-[.97]; }
+  .btn-primary { @apply btn relative isolate overflow-hidden bg-brand-orange text-white shadow-[0_10px_24px_rgba(242,106,16,.28)] hover:-translate-y-0.5 hover:bg-[#dc5d0d] hover:shadow-[0_14px_30px_rgba(242,106,16,.38)]; }
+  .btn-primary::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.32) 50%, transparent 70%); transform: translateX(-120%); transition: transform .75s cubic-bezier(.22,1,.36,1); }
+  .btn-primary:hover::after { transform: translateX(120%); }
   .btn-dark { @apply btn bg-brand-midnight text-white hover:-translate-y-0.5 hover:bg-brand-navy; }
-  .btn-outline { @apply btn border border-brand-midnight/15 bg-white text-brand-midnight hover:border-brand-midnight/40; }
-  .btn-glass { @apply btn border border-white/30 bg-white/10 text-white backdrop-blur-md hover:bg-white/20; }
-  .chip { @apply inline-flex min-h-[40px] cursor-pointer items-center rounded-full border px-4 text-sm font-semibold transition duration-200; }
+  .btn-outline { @apply btn border border-brand-midnight/15 bg-white text-brand-midnight hover:-translate-y-0.5 hover:border-brand-midnight hover:shadow-[0_10px_24px_rgba(8,35,69,.10)]; }
+  .btn-glass { @apply btn border border-white/30 bg-white/10 text-white backdrop-blur-md hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/20; }
+  .chip { @apply inline-flex min-h-[40px] cursor-pointer items-center rounded-full border px-4 text-sm font-semibold transition duration-200 active:scale-95; }
 }
 
 .photo-warm { background: radial-gradient(ellipse at 50% 45%, rgba(255,194,14,.18), transparent 55%), #fffdfa; }
 @keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .marquee-track { animation: marquee-scroll 48s linear infinite; will-change: transform; }
 .marquee-track:hover { animation-play-state: paused; }
+/* Micro-motion */
+@keyframes ken-burns { from { transform: scale(1.09); } to { transform: scale(1); } }
+.ken-burns { animation: ken-burns 2.4s cubic-bezier(.22,1,.36,1) both; }
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.float-y { animation: float-y 5.5s ease-in-out infinite; }
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: .5; } 80%, 100% { transform: scale(1.65); opacity: 0; } }
+.pulse-ring { position: relative; }
+.pulse-ring::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; background: currentColor; color: #20bd5a; z-index: -1; animation: pulse-ring 2.4s cubic-bezier(.22,1,.36,1) infinite; }
+@keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+.pop { animation: pop .35s cubic-bezier(.22,1,.36,1); }
+@keyframes scroll-cue { 0% { transform: translateY(-2px); opacity: 0; } 35% { opacity: 1; } 100% { transform: translateY(9px); opacity: 0; } }
+.scroll-cue { animation: scroll-cue 1.8s ease-in-out infinite; }
+@keyframes shimmer-text { from { background-position: 200% center; } to { background-position: -200% center; } }
+.shimmer-text { background: linear-gradient(100deg, #FFC20E 40%, #fff3c4 50%, #FFC20E 60%) 0 0 / 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer-text 6s linear infinite; }
+.eyebrow { display: inline-flex; align-items: center; gap: .65rem; }
+.eyebrow::before { content: ""; width: 1.5rem; height: 2px; border-radius: 2px; background: currentColor; transition: width .5s cubic-bezier(.22,1,.36,1); }
+:where(section):hover .eyebrow::before { width: 2.25rem; }
 .outline-number { color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.34); }
 .hero-card-shadow { box-shadow: 0 26px 70px rgba(0,0,0,.32); }
 .glass-card { border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.075); backdrop-filter: blur(18px); }

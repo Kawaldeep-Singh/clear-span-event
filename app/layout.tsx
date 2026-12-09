@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-playfair" });
+// Self-hosted (OFL-licensed) variable fonts: the build never has to fetch from Google Fonts.
+const inter = localFont({ src: "./fonts/inter-latin-wght-normal.woff2", weight: "100 900", style: "normal", display: "swap", variable: "--font-inter", fallback: ["system-ui", "Segoe UI", "Arial", "sans-serif"] });
+const playfair = localFont({
+  src: [
+    { path: "./fonts/playfair-display-latin-wght-normal.woff2", weight: "400 900", style: "normal" },
+    { path: "./fonts/playfair-display-latin-wght-italic.woff2", weight: "400 900", style: "italic" }
+  ],
+  display: "swap",
+  variable: "--font-playfair",
+  fallback: ["Georgia", "Times New Roman", "serif"]
+});
 
 export const metadata: Metadata = {
   title: "Clear Span Events | German Marquees & Turnkey Infrastructure",

@@ -5,19 +5,26 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { site } from "@/data/site";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const pathname = usePathname();
   const isActive = (href: string) => href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
   return <>
-    <header className="sticky top-0 z-50 border-b border-brand-midnight/[.07] bg-white/95 shadow-[0_4px_24px_rgba(8,35,69,.045)] backdrop-blur-xl">
+    <header className={`sticky top-0 z-50 border-b border-brand-midnight/[.07] backdrop-blur-xl transition-[background-color,box-shadow] duration-300 ${scrolled ? "bg-white/90 shadow-[0_10px_30px_rgba(8,35,69,.10)]" : "bg-white/95 shadow-[0_4px_24px_rgba(8,35,69,.045)]"}`}>
       <nav aria-label="Main navigation" className="site-container flex h-[78px] items-center justify-between gap-4">
-        <Link href="/" aria-label="Clear Span Events home" className="flex shrink-0 items-center gap-3">
-          <span className="relative block h-[50px] w-[50px] shrink-0 sm:h-[54px] sm:w-[54px]"><Image src="/Favicon.png" alt="" fill sizes="54px" priority className="object-contain" /></span>
+        <Link href="/" aria-label="Clear Span Events home" className="group flex shrink-0 items-center gap-3">
+          <span className="relative block h-[50px] w-[50px] shrink-0 transition-transform duration-500 ease-out group-hover:-rotate-[10deg] group-hover:scale-105 sm:h-[54px] sm:w-[54px]"><Image src="/Favicon.png" alt="" fill sizes="54px" priority className="object-contain" /></span>
           <span className="hidden leading-none sm:flex sm:flex-col"><span className="font-display text-[19px] font-semibold tracking-[-.035em] text-brand-midnight">Clear Span</span><span className="mt-1.5 text-[8px] font-extrabold uppercase tracking-[.16em] text-brand-orange">German marquees · events</span></span>
         </Link>
 
@@ -37,7 +44,7 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-4 xl:flex">
           <span className="hidden text-right 2xl:block"><span className="block text-[9px] font-bold uppercase tracking-[.12em] text-slate-400">Planning an event?</span><span className="mt-0.5 block text-xs font-semibold text-brand-midnight">Let’s make it memorable</span></span>
-          <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-brand-midnight px-5 py-3 text-sm font-bold text-white shadow-[0_7px_18px_rgba(8,35,69,.14)] transition hover:-translate-y-0.5 hover:bg-brand-orange">Get a Quote <ArrowUpRight size={15} /></Link>
+          <Link href="/contact" className="group inline-flex items-center gap-2 rounded-full bg-brand-midnight px-5 py-3 text-sm font-bold text-white shadow-[0_7px_18px_rgba(8,35,69,.14)] transition hover:-translate-y-0.5 hover:bg-brand-orange hover:shadow-[0_10px_24px_rgba(242,106,16,.3)] active:scale-[.97]">Get a Quote <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link>
         </div>
 
         <div className="flex items-center gap-2 xl:hidden">

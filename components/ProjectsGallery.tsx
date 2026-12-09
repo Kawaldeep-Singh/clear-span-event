@@ -57,8 +57,8 @@ export default function ProjectsGallery({ limit }: { limit?: number }) {
             <button type="button" onClick={event => { opener.current = event.currentTarget; setActive(index); }} className="group relative block h-full w-full overflow-hidden rounded-[1.4rem] bg-brand-midnight text-left">
               <Image src={item.image} alt={item.alt} fill sizes={featured ? "(max-width: 1024px) 90vw, 62vw" : "(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"} className="scale-[1.03] object-cover transition duration-700 group-hover:scale-[1.07]" />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#041832]/95 via-[#041832]/45 via-35% to-transparent" />
-              <span aria-hidden="true" className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white opacity-0 backdrop-blur-md transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"><Maximize2 size={16} /></span>
-              <div className="absolute inset-x-0 bottom-0 p-5 text-white md:p-6">
+              <span aria-hidden="true" className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white scale-75 opacity-0 backdrop-blur-md transition duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:opacity-100"><Maximize2 size={16} /></span>
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white transition-transform duration-500 ease-out group-hover:-translate-y-1.5 md:p-6">
                 <span className="text-[11px] font-bold uppercase tracking-[.14em] text-brand-amber">{item.category}</span>
                 <h3 className={`mt-1.5 font-display font-semibold leading-tight ${featured ? "text-2xl md:text-[2rem]" : "text-xl"}`}>{item.title}</h3>
                 {item.location && <p className="mt-2 flex items-center gap-1.5 text-xs text-white/70"><MapPin size={13} aria-hidden="true" />{item.location}</p>}
