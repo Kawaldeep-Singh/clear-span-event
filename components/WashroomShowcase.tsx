@@ -34,7 +34,7 @@ export default function WashroomShowcase({ compact = false }: { compact?: boolea
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           {compact
             ? <Link href="/washrooms" className="btn-primary group">Explore washrooms <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></Link>
-            : <Link href="#contact" className="btn-primary group">Book washrooms <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></Link>}
+            : <Link href="/contact" data-quote className="btn-primary group">Book washrooms <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></Link>}
           <span className="inline-flex items-center gap-2 text-sm text-white/65"><Truck size={17} aria-hidden="true" className="text-brand-amber" /> Delivered on our own vehicle</span>
         </div>
       </div></Reveal>

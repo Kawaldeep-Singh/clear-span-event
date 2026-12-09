@@ -50,7 +50,7 @@ export default function Footer() {
             </dl>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-            <Link href="/contact" className="btn-primary min-h-[52px] px-7">Get a quote <ArrowUpRight size={17} aria-hidden="true" /></Link>
+            <Link href="/contact" data-quote className="btn-primary min-h-[52px] px-7">Get a quote <ArrowUpRight size={17} aria-hidden="true" /></Link>
             <a href={site.contact.whatsapp} target="_blank" rel="noreferrer" className="btn min-h-[52px] bg-white/10 px-7 text-white ring-1 ring-white/20 backdrop-blur hover:bg-white/20"><MessageCircle size={17} aria-hidden="true" /> WhatsApp us</a>
           </div>
         </div>
@@ -102,7 +102,7 @@ export default function Footer() {
 
     {/* Bottom bar */}
     <div className="relative border-t border-white/10 bg-[#021428]">
-      <div className="site-container flex flex-col gap-3 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
+      <div className="site-container flex flex-col gap-3 py-5 pr-16 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between md:pr-20">
         <span>© {new Date().getFullYear()} Clear Span Events Pvt. Ltd. All rights reserved.</span>
         <div className="flex items-center justify-between gap-6">
           <span>Imported German marquees · Turnkey event infrastructure</span>

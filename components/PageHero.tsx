@@ -14,7 +14,7 @@ export default function PageHero({ crumb, eyebrow, title, copy, image, alt }: { 
         <h1 className="mt-3 font-display text-[2.4rem] font-medium leading-[1.05] tracking-[-.035em] sm:text-5xl lg:text-[3.9rem]">{title}</h1>
         <p className="mt-5 max-w-xl text-base leading-7 text-white/80 md:text-lg md:leading-8">{copy}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link href="/contact" className="btn-primary group">Get a quote <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></Link>
+          <Link href="/contact" data-quote className="btn-primary group">Get a quote <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></Link>
           <a href="tel:+919310091706" className="btn-glass"><Phone size={16} aria-hidden="true" /> +91 93100 91706</a>
         </div>
       </Reveal>

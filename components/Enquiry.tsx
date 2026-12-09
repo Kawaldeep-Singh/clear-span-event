@@ -49,7 +49,7 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
 
 function EnquiryBar() {
   const { items, clear } = useEnquiry();
-  return <AnimatePresence>{items.length > 0 && <motion.div role="region" aria-label="Your enquiry list" initial={{ y: 90, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 90, opacity: 0 }} transition={{ type: "spring", stiffness: 380, damping: 34 }} className="fixed inset-x-3 bottom-[88px] z-50 mx-auto max-w-2xl md:bottom-5">
+  return <AnimatePresence>{items.length > 0 && <motion.div role="region" aria-label="Your enquiry list" initial={{ y: 90, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 90, opacity: 0 }} transition={{ type: "spring", stiffness: 380, damping: 34 }} className="fixed inset-x-3 bottom-[144px] z-50 mx-auto max-w-2xl md:inset-x-24 md:bottom-5">
     <div className="flex items-center gap-3 rounded-2xl bg-brand-midnight p-2.5 pl-4 text-white shadow-[0_18px_50px_rgba(4,24,50,.35)] ring-1 ring-white/10">
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-brand-amber"><ClipboardList size={19} aria-hidden="true" /></span>
       <div className="min-w-0 flex-1">
@@ -57,7 +57,7 @@ function EnquiryBar() {
         <p className="truncate text-xs text-white/60">{items.join(", ")}</p>
       </div>
       <button type="button" onClick={clear} aria-label="Clear shortlist" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-white/60 transition hover:bg-white/10 hover:text-white"><X size={18} /></button>
-      <Link href="#contact" className="btn-primary min-h-[44px] shrink-0 px-4 sm:px-5">Get quote <ArrowRight size={16} aria-hidden="true" /></Link>
+      <Link href="/contact" data-quote className="btn-primary min-h-[44px] shrink-0 px-4 sm:px-5">Get quote <ArrowRight size={16} aria-hidden="true" /></Link>
     </div>
   </motion.div>}</AnimatePresence>;
 }

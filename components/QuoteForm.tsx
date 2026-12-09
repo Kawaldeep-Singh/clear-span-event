@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { ArrowRight, Check, CheckCircle2, ChevronDown, X } from "lucide-react";
 import { readEnquiry, useEnquiryItems, writeEnquiry } from "./Enquiry";
+import { useQuote } from "./quoteContext";
 import { contacts, eventTypes, marqueeSizes, pagodaInventory, quoteAddOns } from "@/data/infrastructure";
 
 const control = "h-12 w-full rounded-xl border border-brand-midnight/[.12] bg-[#FBFAF8] px-3.5 text-base text-slate-800 transition placeholder:text-slate-400 hover:border-brand-midnight/25 focus:border-brand-navy focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-navy/10 sm:text-sm";
@@ -26,16 +27,27 @@ function Select({ name, placeholder, options, required }: { name: string; placeh
   </span>;
 }
 
-export default function QuoteForm() {
+export default function QuoteForm({ compact = false }: { compact?: boolean }) {
   const [sent, setSent] = useState(false);
+  const [formKey, setFormKey] = useState(0);
   const shortlist = useEnquiryItems();
+  const quote = useQuote();
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!event.currentTarget.reportValidity()) return;
-    setSent(true);
-    event.currentTarget.reset();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const text = (key: string) => String(data.get(key) ?? "").trim();
+    const summary = {
+      name: text("name"), phone: text("phone"), eventType: text("eventType"), city: text("city"),
+      startDate: text("startDate"), endDate: text("endDate") || undefined, structureSize: text("structureSize") || undefined,
+      guests: text("guests") || undefined, addOns: data.getAll("addOns").map(String), shortlist: text("shortlist") || undefined, message: text("message") || undefined
+    };
     writeEnquiry([]);
+    setFormKey(key => key + 1);
+    if (quote) quote.showThanks(summary);
+    else setSent(true);
   }
 
   if (sent) return <div role="status" className="flex h-full min-h-[360px] flex-col items-center justify-center text-center">
@@ -45,16 +57,16 @@ export default function QuoteForm() {
     <button type="button" onClick={() => setSent(false)} className="btn-outline mt-6">Send another enquiry</button>
   </div>;
 
-  return <form onSubmit={submit}>
-    <div className="flex items-baseline justify-between gap-4">
-      <h3 className="font-display text-xl font-semibold text-brand-midnight sm:text-2xl">Your event brief</h3>
+  return <form key={formKey} onSubmit={submit}>
+    <div className={`flex items-baseline gap-4 ${compact ? "justify-end" : "justify-between"}`}>
+      {!compact && <h3 className="font-display text-xl font-semibold text-brand-midnight sm:text-2xl">Your event brief</h3>}
       <p className="text-xs text-slate-500"><span className="text-brand-orange">*</span> Required</p>
     </div>
 
-    <div className="mt-5 grid gap-x-4 gap-y-4 sm:grid-cols-2 xl:grid-cols-3">
-      <Field label="Name" required><input name="name" autoComplete="name" required placeholder="Your full name" className={control} /></Field>
+    <div className={`grid gap-x-4 gap-y-4 sm:grid-cols-2 ${compact ? "mt-2" : "mt-5 xl:grid-cols-3"}`}>
+      <Field label="Name" required><input data-autofocus name="name" autoComplete="name" required placeholder="Your full name" className={control} /></Field>
       <Field label="Phone" required><input name="phone" type="tel" inputMode="tel" autoComplete="tel" required pattern="[0-9+() .\-]{8,}" placeholder="+91 98765 43210" className={control} /></Field>
-      <Field label="Email" className="sm:col-span-2 xl:col-span-1"><input name="email" type="email" autoComplete="email" placeholder="you@company.com" className={control} /></Field>
+      <Field label="Email" className={compact ? "sm:col-span-2" : "sm:col-span-2 xl:col-span-1"}><input name="email" type="email" autoComplete="email" placeholder="you@company.com" className={control} /></Field>
       <Field label="Event type" required><Select name="eventType" required placeholder="Select type" options={eventTypes} /></Field>
       <Field label="Structure size"><Select name="structureSize" placeholder="Select size" options={sizes} /></Field>
       <Field label="City" required><input name="city" required autoComplete="address-level2" placeholder="Event city" className={control} /></Field>

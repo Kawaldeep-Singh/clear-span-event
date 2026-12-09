@@ -36,7 +36,7 @@ export default function MarqueeRange() {
 
     <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
       <Link href="/marquees" className="btn-outline">Explore structures</Link>
-      <Link href="/contact" className="btn-dark group">Discuss your footprint <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></Link>
+      <Link href="/contact" data-quote className="btn-dark group">Discuss your footprint <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></Link>
     </div>
   </div></section>;
 }

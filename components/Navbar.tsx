@@ -44,11 +44,11 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-4 xl:flex">
           <span className="hidden text-right 2xl:block"><span className="block text-[9px] font-bold uppercase tracking-[.12em] text-slate-400">Planning an event?</span><span className="mt-0.5 block text-xs font-semibold text-brand-midnight">Let’s make it memorable</span></span>
-          <Link href="/contact" className="group inline-flex items-center gap-2 rounded-full bg-brand-midnight px-5 py-3 text-sm font-bold text-white shadow-[0_7px_18px_rgba(8,35,69,.14)] transition hover:-translate-y-0.5 hover:bg-brand-orange hover:shadow-[0_10px_24px_rgba(242,106,16,.3)] active:scale-[.97]">Get a Quote <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link>
+          <Link href="/contact" data-quote className="group inline-flex items-center gap-2 rounded-full bg-brand-midnight px-5 py-3 text-sm font-bold text-white shadow-[0_7px_18px_rgba(8,35,69,.14)] transition hover:-translate-y-0.5 hover:bg-brand-orange hover:shadow-[0_10px_24px_rgba(242,106,16,.3)] active:scale-[.97]">Get a Quote <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link>
         </div>
 
         <div className="flex items-center gap-2 xl:hidden">
-          <Link href="/contact" onClick={() => setOpen(false)} className="rounded-full bg-brand-orange px-4 py-2.5 text-xs font-bold text-white shadow-sm sm:px-5 sm:text-sm">Get a Quote</Link>
+          <Link href="/contact" data-quote onClick={() => setOpen(false)} className="rounded-full bg-brand-orange px-4 py-2.5 text-xs font-bold text-white shadow-sm sm:px-5 sm:text-sm">Get a Quote</Link>
           <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-site-menu" aria-label={open ? "Close menu" : "Open menu"} className={`grid h-11 w-11 place-items-center rounded-full border transition ${open ? "border-brand-orange/20 bg-[#FFF4E9] text-brand-orange" : "border-brand-midnight/10 text-brand-midnight hover:bg-brand-warm"}`}>{open ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </nav>
@@ -70,7 +70,7 @@ export default function Navbar() {
             </motion.div>;
           })}
         </div>
-        <Link href="/contact" onClick={() => setOpen(false)} className="mx-auto mt-4 flex max-w-7xl items-center justify-center gap-2 rounded-full bg-brand-midnight px-6 py-3.5 font-bold text-white">Plan your event <ArrowUpRight size={16} /></Link>
+        <Link href="/contact" data-quote onClick={() => setOpen(false)} className="mx-auto mt-4 flex max-w-7xl items-center justify-center gap-2 rounded-full bg-brand-midnight px-6 py-3.5 font-bold text-white">Plan your event <ArrowUpRight size={16} /></Link>
       </motion.div>
     </>}</AnimatePresence>
   </>;

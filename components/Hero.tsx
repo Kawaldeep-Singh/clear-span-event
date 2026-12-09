@@ -19,7 +19,7 @@ export default function Hero() {
         </h1>
         <p className="mt-6 max-w-xl text-base leading-7 text-white/80 md:text-lg md:leading-8">{site.hero.description}</p>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <Link href="/contact" className="btn-primary group px-7">Get a quote <ArrowRight size={17} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1" /></Link>
+          <Link href="/contact" data-quote className="btn-primary group px-7">Get a quote <ArrowRight size={17} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1" /></Link>
           <Link href="/projects" className="btn-glass group px-7">View our projects <MoveUpRight size={16} aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link>
         </div>
       </Reveal>
