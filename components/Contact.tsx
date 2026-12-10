@@ -1,10 +1,11 @@
 import { BadgeCheck, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { companyAddress, contacts } from "@/data/infrastructure";
-import { site } from "@/data/site";
+import { getSiteSettings } from "@/lib/settings-server";
+import { telHref, whatsappHref } from "@/lib/settings";
 import QuoteForm from "./QuoteForm";
 import Reveal from "./Reveal";
 
-export default function Contact() {
+export default async function Contact() {
+  const settings = await getSiteSettings();
   return <section id="contact" className="scroll-mt-20 bg-brand-warm py-14 md:py-20">
     <div className="site-container">
       <Reveal>
@@ -16,22 +17,22 @@ export default function Contact() {
             <p className="mt-3 text-sm leading-6 text-white/70">Share the basics—our team will come back with structure options and a quote.</p>
 
             <div className="mt-6 grid grid-cols-2 gap-2.5">
-              <a href={`tel:${contacts[0].tel}`} className="btn min-h-[46px] bg-white px-4 text-brand-midnight hover:bg-brand-warm"><Phone size={16} aria-hidden="true" /> Call</a>
-              <a href={site.contact.whatsapp} target="_blank" rel="noreferrer" className="btn min-h-[46px] bg-[#1fa855] px-4 text-white hover:bg-[#178f47]"><MessageCircle size={16} aria-hidden="true" /> WhatsApp</a>
+              <a href={telHref(settings.phones[0].phone)} className="btn min-h-[46px] bg-white px-4 text-brand-midnight hover:bg-brand-warm"><Phone size={16} aria-hidden="true" /> Call</a>
+              <a href={whatsappHref(settings.whatsapp)} target="_blank" rel="noreferrer" className="btn min-h-[46px] bg-[#1fa855] px-4 text-white hover:bg-[#178f47]"><MessageCircle size={16} aria-hidden="true" /> WhatsApp</a>
             </div>
 
             <ul className="mt-7 space-y-4 border-t border-white/10 pt-6 text-sm">
-              {contacts.map(contact => <li key={contact.name}><a href={`tel:${contact.tel}`} className="group flex items-center gap-3">
+              {settings.phones.map(contact => <li key={contact.phone}><a href={telHref(contact.phone)} className="group flex items-center gap-3">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[.07] text-brand-amber transition duration-300 group-hover:bg-brand-orange group-hover:text-white"><Phone size={15} aria-hidden="true" /></span>
                 <span><span className="block font-semibold tabular-nums transition-colors group-hover:text-brand-amber">{contact.phone}</span><span className="block text-xs text-white/55">{contact.name}</span></span>
               </a></li>)}
-              <li><a href={`mailto:${site.contact.email}`} className="group flex items-center gap-3">
+              <li><a href={`mailto:${settings.email}`} className="group flex items-center gap-3">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[.07] text-brand-amber transition duration-300 group-hover:bg-brand-orange group-hover:text-white"><Mail size={15} aria-hidden="true" /></span>
-                <span className="break-all font-semibold transition-colors group-hover:text-brand-amber">{site.contact.email}</span>
+                <span className="break-all font-semibold transition-colors group-hover:text-brand-amber">{settings.email}</span>
               </a></li>
               <li className="flex items-start gap-3">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[.07] text-brand-amber transition duration-300 group-hover:bg-brand-orange group-hover:text-white"><MapPin size={15} aria-hidden="true" /></span>
-                <span className="text-[13px] leading-5 text-white/70">{companyAddress}</span>
+                <span className="text-[13px] leading-5 text-white/70">{settings.address}</span>
               </li>
             </ul>
 

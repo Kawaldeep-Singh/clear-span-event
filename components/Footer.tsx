@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight, BadgeCheck, Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { site } from "@/data/site";
-import { companyAddress, contacts } from "@/data/infrastructure";
+import { getSiteSettings } from "@/lib/settings-server";
+import { telHref, whatsappHref } from "@/lib/settings";
 
 const socialIcons = { Instagram, Facebook, LinkedIn: Linkedin };
 
@@ -25,7 +26,8 @@ function ColumnTitle({ children }: { children: string }) {
 
 const linkClass = "group inline-flex min-h-[36px] items-center text-sm text-white/65 transition-colors hover:text-white";
 
-export default function Footer() {
+export default async function Footer() {
+  const settings = await getSiteSettings();
   return <footer className="relative isolate overflow-hidden bg-[#031a34] text-white">
     <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(60%_100%_at_50%_0%,rgba(11,74,143,.45),transparent)]" />
     <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-[.035] [background-image:linear-gradient(rgba(255,255,255,.9)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.9)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
@@ -51,7 +53,7 @@ export default function Footer() {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
             <Link href="/contact" data-quote className="btn-primary min-h-[52px] px-7">Get a quote <ArrowUpRight size={17} aria-hidden="true" /></Link>
-            <a href={site.contact.whatsapp} target="_blank" rel="noreferrer" className="btn min-h-[52px] bg-white/10 px-7 text-white ring-1 ring-white/20 backdrop-blur hover:bg-white/20"><MessageCircle size={17} aria-hidden="true" /> WhatsApp us</a>
+            <a href={whatsappHref(settings.whatsapp)} target="_blank" rel="noreferrer" className="btn min-h-[52px] bg-white/10 px-7 text-white ring-1 ring-white/20 backdrop-blur hover:bg-white/20"><MessageCircle size={17} aria-hidden="true" /> WhatsApp us</a>
           </div>
         </div>
       </div>
@@ -82,16 +84,16 @@ export default function Footer() {
       <div className="sm:col-span-2 lg:col-span-1">
         <ColumnTitle>Get in touch</ColumnTitle>
         <ul className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
-          {contacts.map(contact => <li key={contact.name}><a href={`tel:${contact.tel}`} className="group flex items-center gap-3 rounded-2xl bg-white/[.04] p-3 ring-1 ring-white/[.08] transition hover:bg-white/[.08] hover:ring-white/20">
+          {settings.phones.map(contact => <li key={contact.phone}><a href={telHref(contact.phone)} className="group flex items-center gap-3 rounded-2xl bg-white/[.04] p-3 ring-1 ring-white/[.08] transition hover:bg-white/[.08] hover:ring-white/20">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-orange/15 text-brand-orange transition group-hover:bg-brand-orange group-hover:text-white"><Phone size={16} aria-hidden="true" /></span>
             <span className="min-w-0"><span className="block text-sm font-semibold tabular-nums">{contact.phone}</span><span className="block text-xs text-white/50">{contact.name}</span></span>
           </a></li>)}
-          <li className="sm:col-span-2 lg:col-span-1"><a href={`mailto:${site.contact.email}`} className="group flex items-center gap-3 rounded-2xl bg-white/[.04] p-3 ring-1 ring-white/[.08] transition hover:bg-white/[.08] hover:ring-white/20">
+          <li className="sm:col-span-2 lg:col-span-1"><a href={`mailto:${settings.email}`} className="group flex items-center gap-3 rounded-2xl bg-white/[.04] p-3 ring-1 ring-white/[.08] transition hover:bg-white/[.08] hover:ring-white/20">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-orange/15 text-brand-orange transition group-hover:bg-brand-orange group-hover:text-white"><Mail size={16} aria-hidden="true" /></span>
-            <span className="min-w-0 break-all text-sm font-semibold">{site.contact.email}</span>
+            <span className="min-w-0 break-all text-sm font-semibold">{settings.email}</span>
           </a></li>
         </ul>
-        <p className="mt-4 flex items-start gap-3 text-sm leading-6 text-white/60"><MapPin size={16} aria-hidden="true" className="mt-1 shrink-0 text-brand-amber" />{companyAddress}</p>
+        <p className="mt-4 flex items-start gap-3 text-sm leading-6 text-white/60"><MapPin size={16} aria-hidden="true" className="mt-1 shrink-0 text-brand-amber" />{settings.address}</p>
       </div>
     </div>
 

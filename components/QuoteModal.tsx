@@ -1,20 +1,20 @@
 "use client";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useLenis } from "lenis/react";
-import { CalendarDays, MapPin, MessageCircle, Phone, Sparkles, X } from "lucide-react";
+import { CalendarDays, CircleCheck, MapPin, MessageCircle, Phone, Tent, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { contacts } from "@/data/infrastructure";
-import { site } from "@/data/site";
+import { telHref, whatsappHref } from "@/lib/settings";
 import QuoteForm from "./QuoteForm";
 import { QuoteContext } from "./quoteContext";
 import type { QuoteSummary } from "./quoteContext";
+import { useSiteSettings } from "./SiteSettingsContext";
 
 type View = { kind: "form" } | { kind: "thanks"; summary: QuoteSummary } | null;
 
 const formatDate = (value?: string) => value ? new Date(`${value}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "";
 
-function whatsappLink(summary: QuoteSummary) {
+function whatsappLink(number: string, summary: QuoteSummary) {
   const dates = [formatDate(summary.startDate), formatDate(summary.endDate)].filter(Boolean).join(" – ");
   const lines = [
     "Hello Clear Span Events, I'd like a quote.",
@@ -29,7 +29,7 @@ function whatsappLink(summary: QuoteSummary) {
     summary.shortlist && `Shortlist: ${summary.shortlist}`,
     summary.message && `Note: ${summary.message}`
   ].filter(Boolean);
-  return `${site.contact.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+  return whatsappHref(number, lines.join("\n"));
 }
 
 /** Traps Tab focus inside the dialog, closes on Escape, and returns focus to the opener on close. */
@@ -108,6 +108,7 @@ const burst = Array.from({ length: 10 }, (_, i) => ({ angle: (i / 10) * Math.PI 
 
 function ThanksDialog({ summary, onClose, onAnother }: { summary: QuoteSummary; onClose: () => void; onAnother: () => void }) {
   const reduce = useReducedMotion();
+  const settings = useSiteSettings();
   const first = summary.name.trim().split(/\s+/)[0] || "there";
   const dates = [formatDate(summary.startDate), formatDate(summary.endDate)].filter(Boolean).join(" – ");
   const steps = ["Our team reviews your brief", "We call you to confirm site & dates", "You receive structure options & a quote"];
@@ -125,12 +126,12 @@ function ThanksDialog({ summary, onClose, onAnother }: { summary: QuoteSummary; 
         </svg>
       </div>
 
-      <p className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[.18em] text-brand-orange"><Sparkles size={13} aria-hidden="true" /> Enquiry received</p>
+      <p className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[.18em] text-brand-orange"><CircleCheck size={13} aria-hidden="true" /> Enquiry received</p>
       <h2 className="mt-2 font-display text-[1.9rem] font-medium leading-tight tracking-[-.02em] text-brand-midnight">Thank you, <span className="italic text-brand-orange">{first}!</span></h2>
-      <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-600">Your event brief is ready. Here’s what you shared with us:</p>
+      <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-600">We’ve received your enquiry. Here’s what you shared:</p>
 
       <dl className="mt-5 grid gap-2 rounded-2xl bg-brand-warm p-4 text-left text-sm ring-1 ring-brand-midnight/[.06]">
-        <div className="flex items-center gap-3"><dt className="sr-only">Event</dt><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white text-brand-orange"><Sparkles size={15} aria-hidden="true" /></span><dd className="font-semibold text-brand-midnight">{summary.eventType}{summary.structureSize ? <span className="font-normal text-slate-500"> · {summary.structureSize}</span> : null}</dd></div>
+        <div className="flex items-center gap-3"><dt className="sr-only">Event</dt><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white text-brand-orange"><Tent size={15} aria-hidden="true" /></span><dd className="font-semibold text-brand-midnight">{summary.eventType}{summary.structureSize ? <span className="font-normal text-slate-500"> · {summary.structureSize}</span> : null}</dd></div>
         <div className="flex items-center gap-3"><dt className="sr-only">City</dt><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white text-brand-orange"><MapPin size={15} aria-hidden="true" /></span><dd className="text-brand-midnight">{summary.city}{summary.guests ? <span className="text-slate-500"> · {summary.guests} guests</span> : null}</dd></div>
         <div className="flex items-center gap-3"><dt className="sr-only">Dates</dt><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white text-brand-orange"><CalendarDays size={15} aria-hidden="true" /></span><dd className="text-brand-midnight tabular-nums">{dates}</dd></div>
       </dl>
@@ -145,8 +146,8 @@ function ThanksDialog({ summary, onClose, onAnother }: { summary: QuoteSummary; 
         <p className="text-sm font-semibold text-brand-midnight">Want a faster reply?</p>
         <p className="mt-0.5 text-xs leading-5 text-slate-600">Send this brief on WhatsApp or call us directly.</p>
         <div className="mt-3 grid grid-cols-2 gap-2.5">
-          <a href={whatsappLink(summary)} target="_blank" rel="noreferrer" data-autofocus className="btn min-h-[46px] bg-[#20bd5a] px-4 text-white hover:-translate-y-0.5 hover:bg-[#159e48]"><MessageCircle size={16} aria-hidden="true" /> WhatsApp</a>
-          <a href={`tel:${contacts[0].tel}`} className="btn min-h-[46px] bg-brand-midnight px-4 text-white hover:-translate-y-0.5 hover:bg-brand-navy"><Phone size={16} aria-hidden="true" /> Call us</a>
+          <a href={whatsappLink(settings.whatsapp, summary)} target="_blank" rel="noreferrer" data-autofocus className="btn min-h-[46px] bg-[#20bd5a] px-4 text-white hover:-translate-y-0.5 hover:bg-[#159e48]"><MessageCircle size={16} aria-hidden="true" /> WhatsApp</a>
+          <a href={telHref(settings.phones[0].phone)} className="btn min-h-[46px] bg-brand-midnight px-4 text-white hover:-translate-y-0.5 hover:bg-brand-navy"><Phone size={16} aria-hidden="true" /> Call us</a>
         </div>
       </div>
 

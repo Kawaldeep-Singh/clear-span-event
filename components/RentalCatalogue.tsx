@@ -7,6 +7,8 @@ import type { RentalItem } from "@/data/rentals";
 import { showRentalPrices } from "@/data/rentals";
 import { useEnquiry } from "./Enquiry";
 import Reveal from "./Reveal";
+import { CatalogueFillerCard } from "./GridFiller";
+import { emptyCells, fillerClasses } from "@/lib/gridFill";
 
 type Props = {
   id: string;
@@ -71,6 +73,8 @@ export default function RentalCatalogue({ id, eyebrow, title, accent, descriptio
           </motion.li>;
         })}
       </AnimatePresence>
+      {/* Fills the empty slots of the last row, whatever the filter shows. */}
+      <motion.li layout={!reduce} key="filler" className={fillerClasses({ sm: emptyCells(visible.length, 2), lg: emptyCells(visible.length, 3), xl: emptyCells(visible.length, 4) })}><CatalogueFillerCard /></motion.li>
     </motion.ul>
     {note && <p className="mt-8 text-center text-xs leading-5 text-slate-500">{note}</p>}
   </div></section>;

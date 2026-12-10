@@ -9,9 +9,14 @@ import InstallationProcess from "@/components/InstallationProcess";
 import CertificationSection from "@/components/CertificationSection";
 import Contact from "@/components/Contact";
 import SiteShell from "@/components/SiteShell";
+import { getHeroSettings } from "@/lib/settings-server";
 import Preloader from "@/components/Preloader";
 import ScrollProgress from "@/components/ScrollProgress";
+import { pageMetadata } from "@/lib/seo";
 
-export default function Home() {
-  return <><Preloader/><ScrollProgress/><div className="home-page-motion"><SiteShell><Hero/><Marquee/><AboutIntro/><MarqueeRange/><ProjectsGallery limit={6}/><TurnkeySolutions/><TurnkeyAddOns/><InstallationProcess/><CertificationSection/><Contact/></SiteShell></div></>;
+export const metadata = pageMetadata({ title: "German Marquees & Turnkey Event Infrastructure | Clear Span", absoluteTitle: true, description: "Imported German marquees, pagodas and turnkey event infrastructure on hire. 15+ years, 5 Lakh+ sq ft delivered across 9 states. ISO 9001:2015 certified.", path: "/" });
+
+export default async function Home() {
+  const hero = await getHeroSettings();
+  return <><Preloader/><ScrollProgress/><div className="home-page-motion"><SiteShell><Hero hero={hero}/><Marquee/><AboutIntro/><MarqueeRange/><ProjectsGallery limit={6}/><TurnkeySolutions/><TurnkeyAddOns/><InstallationProcess/><CertificationSection/><Contact/></SiteShell></div></>;
 }

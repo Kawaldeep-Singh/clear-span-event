@@ -58,3 +58,6 @@ body { margin: 0; background: #faf7f2; color: #475569; font-family: var(--font-i
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Returning visitors: the loading screen is hidden before first paint (see Preloader). */
+html[data-preloaded] [data-preloader] { display: none; }

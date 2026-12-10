@@ -1,10 +1,12 @@
 "use client";
 import { useState } from "react";
 import type { FormEvent, ReactNode } from "react";
-import { ArrowRight, Check, CheckCircle2, ChevronDown, X } from "lucide-react";
+import { AlertCircle, ArrowRight, Check, CheckCircle2, ChevronDown, Loader2, X } from "lucide-react";
 import { readEnquiry, useEnquiryItems, writeEnquiry } from "./Enquiry";
 import { useQuote } from "./quoteContext";
-import { contacts, eventTypes, marqueeSizes, pagodaInventory, quoteAddOns } from "@/data/infrastructure";
+import { useSiteSettings } from "./SiteSettingsContext";
+import { telHref, whatsappHref } from "@/lib/settings";
+import { eventTypes, marqueeSizes, pagodaInventory, quoteAddOns } from "@/data/infrastructure";
 
 const control = "h-12 w-full rounded-xl border border-brand-midnight/[.12] bg-[#FBFAF8] px-3.5 text-base text-slate-800 transition placeholder:text-slate-400 hover:border-brand-midnight/25 focus:border-brand-navy focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-navy/10 sm:text-sm";
 const sizes = [...marqueeSizes.map(size => `Marquee ${size}`), ...pagodaInventory.map(item => `Pagoda ${item.size}`), "Not sure yet"];
@@ -32,11 +34,15 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
   const [formKey, setFormKey] = useState(0);
   const shortlist = useEnquiryItems();
   const quote = useQuote();
+  const settings = useSiteSettings();
+  const primary = settings.phones[0];
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    if (!form.reportValidity()) return;
+    if (sending || !form.reportValidity()) return;
     const data = new FormData(form);
     const text = (key: string) => String(data.get(key) ?? "").trim();
     const summary = {
@@ -44,6 +50,25 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
       startDate: text("startDate"), endDate: text("endDate") || undefined, structureSize: text("structureSize") || undefined,
       guests: text("guests") || undefined, addOns: data.getAll("addOns").map(String), shortlist: text("shortlist") || undefined, message: text("message") || undefined
     };
+    setSending(true);
+    setError("");
+    try {
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...summary, email: text("email"), website: text("website"), page: window.location.pathname })
+      });
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({})) as { error?: string };
+        setError(result.error || "We couldn’t send your enquiry. Please WhatsApp or call us.");
+        return;
+      }
+    } catch {
+      setError("You seem to be offline. Please check your connection or WhatsApp us.");
+      return;
+    } finally {
+      setSending(false);
+    }
     writeEnquiry([]);
     setFormKey(key => key + 1);
     if (quote) quote.showThanks(summary);
@@ -53,7 +78,7 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
   if (sent) return <div role="status" className="flex h-full min-h-[360px] flex-col items-center justify-center text-center">
     <span className="grid h-14 w-14 place-items-center rounded-full bg-green-50 text-green-600"><CheckCircle2 size={28} aria-hidden="true" /></span>
     <h3 className="mt-5 font-display text-2xl font-semibold text-brand-midnight">Thanks—your brief is ready.</h3>
-    <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600">To confirm the enquiry, call {contacts[0].name} at <a href={`tel:${contacts[0].tel}`} className="font-semibold text-brand-midnight underline underline-offset-2">{contacts[0].phone}</a>.</p>
+    <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600">Our team will call you shortly. For anything urgent, call {primary.name} at <a href={telHref(primary.phone)} className="font-semibold text-brand-midnight underline underline-offset-2">{primary.phone}</a>.</p>
     <button type="button" onClick={() => setSent(false)} className="btn-outline mt-6">Send another enquiry</button>
   </div>;
 
@@ -96,9 +121,18 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
 
     <Field label="Message" className="mt-5"><textarea name="message" rows={3} placeholder="Site details, layout ideas or anything else we should know…" className={`${control} h-auto min-h-[96px] resize-y py-3`} /></Field>
 
+    <label aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+
+    {error && <p role="alert" className="mt-5 flex items-start gap-2.5 rounded-xl bg-red-50 p-3.5 text-sm leading-5 text-red-700 ring-1 ring-red-200">
+      <AlertCircle size={17} aria-hidden="true" className="mt-0.5 shrink-0" />
+      <span>{error} <a href={whatsappHref(settings.whatsapp)} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-2">WhatsApp us</a></span>
+    </p>}
+
     <div className="mt-6 flex flex-col-reverse gap-4 border-t border-brand-midnight/[.08] pt-5 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-xs leading-5 text-slate-500 sm:max-w-sm">This form isn’t connected to an inbox yet. For a direct enquiry, call <a href={`tel:${contacts[0].tel}`} className="font-semibold text-brand-midnight">{contacts[0].phone}</a>.</p>
-      <button type="submit" className="btn-primary group w-full shrink-0 px-7 sm:w-auto">Request a quote <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></button>
+      <p className="text-xs leading-5 text-slate-500 sm:max-w-sm">We usually reply within a working day. Prefer to talk? Call <a href={telHref(primary.phone)} className="font-semibold text-brand-midnight">{primary.phone}</a>.</p>
+      <button type="submit" disabled={sending} className="btn-primary group w-full shrink-0 px-7 disabled:cursor-wait disabled:opacity-80 sm:w-auto">
+        {sending ? <><Loader2 size={16} aria-hidden="true" className="animate-spin" /> Sending…</> : <>Request a quote <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></>}
+      </button>
     </div>
   </form>;
 }

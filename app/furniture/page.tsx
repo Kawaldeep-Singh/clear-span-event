@@ -1,15 +1,12 @@
-import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
 import PageHero from "@/components/PageHero";
 import RentalCatalogue from "@/components/RentalCatalogue";
 import { EnquiryProvider } from "@/components/Enquiry";
 import Contact from "@/components/Contact";
 import { eventEssentials, essentialCategories, luxuryCategories, luxuryFurniture, showRentalPrices } from "@/data/rentals";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Furniture Rental | Clear Span Events",
-  description: "Luxury sofas, dining chairs, marble tables, office sets, podiums and queue managers on rent for events in Delhi NCR and across India."
-};
+export const metadata = pageMetadata({ title: "Event Furniture on Rent", description: "Luxury sofas, dining chairs, marble tables, office sets, podiums and queue managers on rent for events in Delhi NCR and across India.", path: "/furniture", image: "/images/weddings-udaipur/page31_2.jpg" });
 
 export default function FurniturePage() {
   return <SiteShell><PageHero crumb="Furniture" eyebrow="Furniture rental" title="Furnish the venue, not just the space." copy="Luxury lounges, dining sets, office furniture and event essentials from our own inventory—delivered, set up and collected by our crew." image="/images/weddings-udaipur/page31_2.jpg" alt="Lounge furniture arranged inside a glass-walled marquee"/>

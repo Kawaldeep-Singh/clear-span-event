@@ -3,3 +3,7 @@ node_modules
 out
 *.tsbuildinfo
 .vercel
+
+# env files (secrets)
+.env
+.env*.local

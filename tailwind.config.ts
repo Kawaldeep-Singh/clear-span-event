@@ -1,6 +1,6 @@
 import type { Config } from "tailwindcss";
 const config: Config = {
-  content: ["./app/**/*.{js,ts,jsx,tsx,mdx}", "./components/**/*.{js,ts,jsx,tsx,mdx}"],
+  content: ["./app/**/*.{js,ts,jsx,tsx,mdx}", "./components/**/*.{js,ts,jsx,tsx,mdx}", "./lib/**/*.{js,ts,jsx,tsx}"],
   theme: { extend: {
     colors: { brand: { orange: "#F26A10", amber: "#FFC20E", sky: "#00AEEF", navy: "#0B4A8F", midnight: "#06264D", warm: "#FAF7F2" } },
     fontFamily: { display: ["var(--font-playfair)", "Georgia", "serif"], body: ["var(--font-inter)", "sans-serif"] },

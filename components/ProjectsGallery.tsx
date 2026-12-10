@@ -6,6 +6,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, MapPin, Maximize2, X } from "lucide-react";
 import { projectGallery, projectGroups } from "@/data/infrastructure";
 import Reveal from "./Reveal";
+import { ProjectFillerCard } from "./GridFiller";
+import { emptyCells, fillerClasses } from "@/lib/gridFill";
 
 type Group = (typeof projectGroups)[number];
 
@@ -21,6 +23,11 @@ export default function ProjectsGallery({ limit }: { limit?: number }) {
     return limit ? list.slice(0, limit) : list;
   }, [group, limit]);
   const current = active === null ? null : items[active];
+  // The featured first card takes 2 cells on tablet and 4 (2×2) on desktop.
+  // With a single project the free space on desktop is the column beside it, two rows tall.
+  const filler = items.length === 1
+    ? `${fillerClasses({ sm: 0, lg: 1 })} lg:row-span-2`
+    : fillerClasses({ sm: emptyCells(items.length + 1, 2), lg: emptyCells(items.length + 3, 3) });
 
   useEffect(() => {
     if (active === null) return;
@@ -67,6 +74,7 @@ export default function ProjectsGallery({ limit }: { limit?: number }) {
           </motion.li>;
         })}
       </AnimatePresence>
+      <motion.li layout key="filler" className={filler}><ProjectFillerCard /></motion.li>
     </motion.ul>
 
     {limit && <div className="mt-10 text-center"><Link href="/projects" className="btn-outline group">View all projects <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></Link></div>}

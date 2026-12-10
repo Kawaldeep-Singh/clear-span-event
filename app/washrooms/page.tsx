@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
 import PageHero from "@/components/PageHero";
 import WashroomShowcase from "@/components/WashroomShowcase";
@@ -7,11 +6,9 @@ import RentalCatalogue from "@/components/RentalCatalogue";
 import { EnquiryProvider } from "@/components/Enquiry";
 import Contact from "@/components/Contact";
 import { eventEssentials } from "@/data/rentals";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Luxury Portable Washrooms | Clear Span Events",
-  description: "Air-conditioned luxury washroom trailers with separate male and female sections, plus chemical toilets and hand-wash stations for events."
-};
+export const metadata = pageMetadata({ title: "Luxury Portable Washrooms on Rent", description: "Air-conditioned luxury washroom trailers with separate male and female sections, plus chemical toilets and hand-wash stations for events.", path: "/washrooms", image: "/images/washroom-interior-4.jpg" });
 
 const hygiene = eventEssentials.filter(item => item.category === "Comfort & hygiene");
 

@@ -10,7 +10,7 @@ export const site = {
     whatsapp: "https://wa.me/919310091706",
     mapLabel: "Saidulajaib, New Delhi 110030"
   },
-  nav: [{ label: "Home", href: "/" }, { label: "Marquees", href: "/marquees" }, { label: "Projects", href: "/projects" }, { label: "Turnkey", href: "/turnkey" }, { label: "Furniture", href: "/furniture" }, { label: "Washrooms", href: "/washrooms" }, { label: "About", href: "/about" }, { label: "Contact", href: "/contact" }],
+  nav: [{ label: "Home", href: "/" }, { label: "About", href: "/about" }, { label: "Marquees", href: "/marquees" }, { label: "Projects", href: "/projects" }, { label: "Turnkey", href: "/turnkey" }, { label: "Furniture", href: "/furniture" }, { label: "Washrooms", href: "/washrooms" }, { label: "Contact", href: "/contact" }],
   sections: {
     services: { eyebrow: "The signature services", title: "The stage is set for", accent: "anything." },
     collection: { eyebrow: "Made to move the room", title: "Find your", accent: "favourite pieces.", description: "A considered collection of lounge, dining and work-ready furniture for every kind of guest list." },
@@ -82,7 +82,7 @@ export const site = {
   reasons: [
     { title: "Premium Quality", copy: "Furniture chosen for its comfort, finish and event-ready presentation.", icon: "gem" },
     { title: "Always On Time", copy: "A dedicated crew coordinates delivery and setup around your run of show.", icon: "clock" },
-    { title: "Hygiene First", copy: "Our washroom team keeps facilities clean and looked after throughout the event.", icon: "sparkles" },
+    { title: "Hygiene First", copy: "Our washroom team keeps facilities clean and looked after throughout the event.", icon: "hygiene" },
     { title: "Custom Packages", copy: "A practical mix of rentals matched to your venue, guest count and budget.", icon: "heart" }
   ],
   quote: "Great events feel effortless because every detail has been thought through.",
