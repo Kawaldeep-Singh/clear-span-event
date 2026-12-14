@@ -48,7 +48,7 @@ export default function PopupDialog({ popup, imageSrc, open, onClose, preview = 
     <button type="button" tabIndex={-1} aria-label="Close" onClick={onClose} className="absolute inset-0 cursor-default bg-[#041832]/75 backdrop-blur-[3px]" />
     <motion.div role="dialog" aria-modal="true" aria-label={label} data-lenis-prevent
       initial={{ opacity: 0, scale: reduce ? 1 : .94, y: reduce ? 0 : 16 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: reduce ? 1 : .96 }} transition={{ type: "spring", stiffness: 360, damping: 30 }}
-      className="relative max-h-[92svh] w-full max-w-xl overflow-y-auto rounded-[1.5rem] bg-white shadow-[0_30px_90px_rgba(4,24,50,.5)]">
+      className="relative max-h-[92svh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white shadow-[0_30px_90px_rgba(4,24,50,.5)]">
       <button ref={closeRef} type="button" onClick={onClose} aria-label="Close announcement" className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-brand-midnight shadow-md backdrop-blur transition duration-300 hover:rotate-90 hover:bg-white"><X size={18} aria-hidden="true" /></button>
       {image && (popup.link && !hasButton ? <a {...linkProps} className="block">{image}</a> : image)}
       {(hasText || hasButton) && <div className={`p-5 sm:p-6 ${image ? "border-t border-brand-midnight/[.06]" : "pt-14"}`}>

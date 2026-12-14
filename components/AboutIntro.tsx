@@ -6,10 +6,10 @@ import Reveal from "./Reveal";
 import CountUp from "./CountUp";
 
 export default function AboutIntro({ showVision = false }: { showVision?: boolean }) {
-  return <section id="about" className="bg-brand-warm py-20 md:py-28">
+  return <section id="about" className="bg-brand-warm py-14 md:py-20">
     <div className="site-container grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
       <Reveal className="relative">
-        <div className="group relative aspect-[4/3.4] overflow-hidden rounded-[1.75rem] bg-brand-midnight shadow-card">
+        <div className="group relative aspect-[4/3.4] overflow-hidden rounded-2xl bg-brand-midnight shadow-card">
           <Image src="/images/company/page01_1.jpg" alt="Clear Span hard-wall and glass marquee under mature trees" fill sizes="(max-width: 1024px) 90vw, 46vw" className="object-cover transition duration-[1.2s] ease-out group-hover:scale-[1.05]" />
         </div>
         <figure className="absolute -bottom-8 right-4 w-[44%] overflow-hidden rounded-2xl border-[5px] border-white bg-white shadow-card transition duration-500 hover:-translate-y-1 hover:rotate-1 sm:right-8">
@@ -36,8 +36,8 @@ export default function AboutIntro({ showVision = false }: { showVision?: boolea
       </Reveal>
     </div>
 
-    {showVision && <div className="site-container mt-20 md:mt-28"><Reveal>
-      <figure className="relative overflow-hidden rounded-[2rem] bg-brand-midnight px-7 py-12 text-white md:px-16 md:py-16">
+    {showVision && <div className="site-container mt-14 md:mt-20"><Reveal>
+      <figure className="relative overflow-hidden rounded-2xl bg-brand-midnight px-7 py-12 text-white md:px-16 md:py-16">
         <div aria-hidden="true" className="absolute -right-24 -top-24 h-72 w-72 rounded-full border-[40px] border-brand-orange/20" />
         <Quote aria-hidden="true" size={40} className="text-brand-amber" />
         <p className="mt-2 text-xs font-bold uppercase tracking-[.18em] text-brand-amber">Our vision</p>

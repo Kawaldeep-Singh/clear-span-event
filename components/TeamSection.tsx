@@ -15,10 +15,10 @@ const roles = [
 const [lead, ...rest] = [teamPhotos[1], teamPhotos[0], teamPhotos[2], teamPhotos[3]].filter(Boolean);
 
 export default function TeamSection() {
-  return <section className="bg-brand-warm py-20 md:py-28"><div className="site-container grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:items-center lg:gap-16">
+  return <section className="bg-brand-warm py-14 md:py-20"><div className="site-container grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:items-center lg:gap-16">
     <Reveal><div className="max-w-xl">
       <p className="eyebrow">People who make the build happen</p>
-      <h2 className="section-title mt-4">Our team, <span className="italic text-brand-orange">on the ground.</span></h2>
+      <h2 className="section-title mt-4">Our team, <span>on the ground.</span></h2>
       <p className="lead mt-5">Planning, coordination and installation are handled by a team that knows the work from the site up.</p>
 
       <ul className="mt-8 space-y-3">
@@ -37,12 +37,12 @@ export default function TeamSection() {
     </div></Reveal>
 
     <div className="grid grid-cols-3 gap-3 sm:gap-4">
-      {lead && <Reveal className="col-span-3"><figure className="group relative aspect-[16/9] overflow-hidden rounded-[1.6rem] bg-brand-midnight shadow-[0_18px_45px_rgba(8,35,69,.14)]">
+      {lead && <Reveal className="col-span-3"><figure className="group relative aspect-[16/9] overflow-hidden rounded-2xl bg-brand-midnight shadow-[0_18px_45px_rgba(8,35,69,.14)]">
         <Image src={lead.image} alt={lead.alt} fill sizes="(max-width: 1024px) 90vw, 52vw" className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-brand-midnight/70 via-transparent to-transparent" />
         <figcaption className="absolute bottom-4 left-4 rounded-full border border-white/30 bg-brand-midnight/40 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[.14em] text-white backdrop-blur-md sm:bottom-5 sm:left-5">The Clear Span crew</figcaption>
       </figure></Reveal>}
-      {rest.map((photo, index) => <Reveal key={photo.image} delay={.08 + index * .06}><div className="group relative aspect-[4/3] overflow-hidden rounded-[1.2rem] bg-brand-midnight">
+      {rest.map((photo, index) => <Reveal key={photo.image} delay={.08 + index * .06}><div className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-brand-midnight">
         <Image src={photo.image} alt={photo.alt} fill sizes="(max-width: 1024px) 30vw, 17vw" className="object-cover transition duration-700 ease-out group-hover:scale-[1.06]" />
       </div></Reveal>)}
     </div>

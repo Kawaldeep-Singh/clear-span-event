@@ -6,7 +6,7 @@ import { useSiteSettings } from "./SiteSettingsContext";
 
 /** Dark project-style card: "your event could be next". */
 export function ProjectFillerCard() {
-  return <div className="relative flex h-full w-full flex-col justify-end overflow-hidden rounded-[1.4rem] bg-brand-midnight p-6 text-white md:p-7">
+  return <div className="relative flex h-full w-full flex-col justify-end overflow-hidden rounded-2xl bg-brand-midnight p-6 text-white md:p-7">
     <div aria-hidden="true" className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand-orange/25 blur-3xl" />
     <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,.09)_1px,transparent_1px)] [background-size:18px_18px]" />
     <div className="relative">
@@ -21,7 +21,7 @@ export function ProjectFillerCard() {
 /** Catalogue card: "can't find what you need?" */
 export function CatalogueFillerCard() {
   const { whatsapp } = useSiteSettings();
-  return <div className="flex h-full w-full flex-col items-center justify-center rounded-[1.25rem] border-2 border-dashed border-brand-midnight/15 bg-brand-warm/60 p-7 text-center">
+  return <div className="flex h-full w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-brand-midnight/15 bg-brand-warm/60 p-7 text-center">
     <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white text-brand-orange shadow-sm"><PackageSearch size={24} aria-hidden="true" /></span>
     <h3 className="mt-4 font-display text-xl font-semibold text-brand-midnight">Can’t find what you need?</h3>
     <p className="mt-2 max-w-xs text-sm leading-6 text-slate-600">We source more pieces on request. Tell us what you’re planning and we’ll put it together.</p>

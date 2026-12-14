@@ -18,7 +18,7 @@ export default async function PageHero({ crumb, eyebrow, title, copy, image, alt
     ] }} />}
     <Image src={image} alt={alt} fill priority sizes="100vw" className="ken-burns -z-20 object-cover" />
     <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(4,24,50,.93)_0%,rgba(4,24,50,.78)_45%,rgba(4,24,50,.3)_100%)]" />
-    <div className="site-container flex min-h-[440px] flex-col justify-center py-16 md:min-h-[520px] md:py-20">
+    <div className="site-container flex min-h-[380px] flex-col justify-center py-14 md:min-h-[460px] md:py-16">
       <Reveal className="max-w-3xl">
         <nav aria-label="Breadcrumb"><ol className="flex items-center gap-1.5 text-xs font-semibold text-white/60"><li><Link href="/" className="transition-colors hover:text-white">Home</Link></li><li aria-hidden="true"><ChevronRight size={13} /></li><li aria-current="page" className="text-white">{crumb}</li></ol></nav>
         {/* The eyebrow is part of the H1 so the page's main keyword (e.g. "Imported German marquees") is in the heading search engines read. */}

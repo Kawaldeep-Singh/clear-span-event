@@ -6,22 +6,22 @@ import Reveal from "./Reveal";
 import CountUp from "./CountUp";
 
 export default function MarqueeRange() {
-  return <section id="marquees" className="bg-white py-20 md:py-28"><div className="site-container">
+  return <section id="marquees" className="bg-white py-14 md:py-20"><div className="site-container">
     <Reveal><div className="grid gap-6 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
-      <div><p className="eyebrow">Imported structures</p><h2 className="section-title mt-4">One range, <span className="italic text-brand-orange">every kind of venue.</span></h2></div>
+      <div><p className="eyebrow">Imported structures</p><h2 className="section-title mt-4">One range, <span>every kind of venue.</span></h2></div>
       <p className="lead max-w-xl lg:justify-self-end">German-engineered marquees, pagodas and wall systems—combined to suit your site, guest count and brand.</p>
     </div></Reveal>
 
     <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {productRange.map((item, index) => <Reveal key={item.title} delay={Math.min(index * .05, .2)}>
-        <article className="group h-full overflow-hidden rounded-[1.5rem] border border-brand-midnight/[.08] bg-white shadow-[0_1px_2px_rgba(8,35,69,.04)] transition duration-300 hover:-translate-y-1 hover:shadow-card">
+        <article className="group h-full overflow-hidden rounded-2xl border border-brand-midnight/[.08] bg-white shadow-[0_1px_2px_rgba(8,35,69,.04)] transition duration-300 hover:-translate-y-1 hover:shadow-card">
           <div className="relative aspect-[16/11] overflow-hidden bg-brand-warm"><Image src={item.image} alt={item.alt} fill sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw" className="scale-[1.05] object-cover transition duration-700 group-hover:scale-[1.09]" /></div>
           <div className="p-6"><div className="flex items-baseline gap-3"><span className="text-xs font-bold text-brand-orange">0{index + 1}</span><h3 className="font-display text-[1.4rem] font-semibold text-brand-midnight transition-colors duration-300 group-hover:text-brand-orange">{item.title}</h3></div><p className="mt-2 text-sm leading-6 text-slate-600">{item.copy}</p></div>
         </article>
       </Reveal>)}
     </div>
 
-    <Reveal><div className="mt-6 grid overflow-hidden rounded-[1.75rem] bg-brand-midnight text-white lg:grid-cols-2">
+    <Reveal><div className="mt-6 grid overflow-hidden rounded-2xl bg-brand-midnight text-white lg:grid-cols-2">
       <div className="p-7 md:p-10">
         <p className="text-xs font-bold uppercase tracking-[.16em] text-brand-amber">Marquee spans</p>
         <h3 className="mt-2 font-display text-2xl md:text-3xl">Widths from 15 m to 40 m, lengths up to 100 m.</h3>

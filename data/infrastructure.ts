@@ -11,10 +11,34 @@ export const turnkeySolutions = [
   { title: "Mobile toilets", copy: "Portable washrooms delivered as part of the event setup." }
 ];
 
-export const projectGroups = ["All", "Corporate & conferences", "Launches & activations", "Sports & golf", "Weddings & social", "Hospitality & dining"] as const;
+export const projectGroups = ["All", "Government & culture", "Corporate & conferences", "Launches & activations", "Sports & golf", "Weddings & social", "Hospitality & dining"] as const;
 export type ProjectGroup = Exclude<(typeof projectGroups)[number], "All">;
 
-export const projectGallery: { title: string; category: string; group: ProjectGroup; location?: string; image: string; alt: string }[] = [
+export type ProjectPhoto = { src: string; alt: string };
+export type Project = { title: string; category: string; group: ProjectGroup; location?: string; image: string; alt: string; summary?: string; photos?: ProjectPhoto[] };
+
+const biennale = "/images/projects/india-biennale-26";
+
+export const projectGallery: Project[] = [
+  {
+    title: "The India Biennale’26",
+    category: "Inaugural venue · Ministry of Culture",
+    group: "Government & culture",
+    location: "Purana Qila, New Delhi",
+    image: `${biennale}/hall-seating.jpg`,
+    alt: "Clear-span marquee at Purana Qila with draped cloth ceiling, red carpet aisle and rows of seating for The India Biennale’26",
+    summary: "Clear-span marquee venue at Purana Qila for The India Biennale’26 (Art | Architecture | Design) by the Ministry of Culture, Government of India, inaugurated by Prime Minister Narendra Modi on 7 December 2026 with Delhi Chief Minister Rekha Gupta and Union Culture & Tourism Minister Gajendra Singh Shekhawat in attendance.",
+    photos: [
+      { src: `${biennale}/hall-seating.jpg`, alt: "Draped-ceiling marquee hall with red carpet aisle and rows of red chairs" },
+      { src: `${biennale}/stage.jpg`, alt: "Main stage with floral front and lighting truss inside the Biennale marquee" },
+      { src: `${biennale}/lighting-rig.jpg`, alt: "Stage lighting rig over the seating, looking down the length of the marquee" },
+      { src: `${biennale}/hall-aisle.jpg`, alt: "Long red carpet aisle leading to the stage between rows of seating" },
+      { src: `${biennale}/stage-florals.jpg`, alt: "Stage backdrop with The India Biennale’26 branding behind lilies and flowers" },
+      { src: `${biennale}/entrance-facade.jpg`, alt: "Night view of the branded entrance façade with red carpet at Purana Qila" },
+      { src: `${biennale}/facade-night.jpg`, alt: "Red and white Biennale façade with glass-walled marquee behind it at night" },
+      { src: `${biennale}/facade-street.jpg`, alt: "Angled Biennale façade lit at night along the approach road with marigold garlands" }
+    ]
+  },
   { title: "Hero Women’s Indian Open 2024", category: "Media centre marquee", group: "Sports & golf", image: "/images/structures/page10_1-4k.jpg", alt: "Hero Women’s Indian Open 2024 media centre marquee with glass façade" },
   { title: "Vivo X200 Series", category: "Product launch pavilion", group: "Launches & activations", image: "/images/projects/page16_1.jpg", alt: "Vivo X200 Series launch pavilion with black branded gable" },
   { title: "Microsoft groundbreaking ceremony", category: "Corporate ceremony", group: "Corporate & conferences", location: "Noida", image: "/images/projects/page17_1.jpg", alt: "Microsoft groundbreaking ceremony marquee in Noida" },
@@ -48,7 +72,7 @@ export const pagodaInventory = [
   { size: "3 × 3 m", units: 40 }
 ];
 
-export const clients = ["Hero MotoCorp", "BMW", "Microsoft", "Porsche", "vivo", "Garnier", "Adani", "Zelestra", "Fairmont", "Trident"];
+export const clients = ["Ministry of Culture, Govt. of India", "Hero MotoCorp", "BMW", "Microsoft", "Porsche", "vivo", "Garnier", "Adani", "Zelestra", "Fairmont", "Trident"];
 
 export const pillars = [
   { n: "01", title: "Experience", copy: "15 years on the ground, 5 lakh+ sq ft delivered across 9 states." },

@@ -33,8 +33,8 @@ export default async function Footer() {
     <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-[.035] [background-image:linear-gradient(rgba(255,255,255,.9)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.9)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
 
     {/* CTA banner */}
-    <div className="site-container pt-14 md:pt-20">
-      <div className="relative isolate overflow-hidden rounded-[1.75rem] bg-brand-midnight ring-1 ring-white/10 shadow-[0_30px_80px_-20px_rgba(0,0,0,.6)]">
+    <div className="site-container pt-12 md:pt-16">
+      <div className="relative isolate overflow-hidden rounded-2xl bg-brand-midnight ring-1 ring-white/10 shadow-[0_30px_80px_-20px_rgba(0,0,0,.6)]">
         <Image src="/images/projects/page16_1.jpg" alt="" fill sizes="(min-width: 1024px) 1200px, 100vw" className="-z-20 object-cover object-center" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-midnight via-brand-midnight/[.93] to-brand-midnight/55 max-md:bg-brand-midnight/90" />
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-orange via-brand-amber to-brand-orange" />

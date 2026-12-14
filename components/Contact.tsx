@@ -6,10 +6,10 @@ import Reveal from "./Reveal";
 
 export default async function Contact() {
   const settings = await getSiteSettings();
-  return <section id="contact" className="scroll-mt-20 bg-brand-warm py-14 md:py-20">
+  return <section id="contact" className="scroll-mt-20 bg-brand-warm py-12 md:py-16">
     <div className="site-container">
       <Reveal>
-        <div className="grid overflow-hidden rounded-[1.75rem] bg-white shadow-card ring-1 ring-brand-midnight/[.06] lg:grid-cols-[minmax(300px,380px)_1fr]">
+        <div className="grid overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-brand-midnight/[.06] lg:grid-cols-[minmax(300px,380px)_1fr]">
           <aside className="relative isolate overflow-hidden bg-brand-midnight p-6 text-white sm:p-8 lg:p-9">
             <div aria-hidden="true" className="absolute -bottom-24 -right-24 -z-10 h-56 w-56 rounded-full border-[28px] border-brand-orange/15" />
             <p className="text-xs font-bold uppercase tracking-[.18em] text-brand-amber">Get a quote</p>

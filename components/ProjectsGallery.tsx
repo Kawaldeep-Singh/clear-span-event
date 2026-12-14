@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, MapPin, Maximize2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Images, MapPin, Maximize2, X } from "lucide-react";
 import { projectGallery, projectGroups } from "@/data/infrastructure";
 import Reveal from "./Reveal";
 import { ProjectFillerCard } from "./GridFiller";
@@ -22,7 +22,12 @@ export default function ProjectsGallery({ limit }: { limit?: number }) {
     const list = group === "All" ? projectGallery : projectGallery.filter(item => item.group === group);
     return limit ? list.slice(0, limit) : list;
   }, [group, limit]);
-  const current = active === null ? null : items[active];
+  // Every photo of every visible project, in order: the lightbox steps through these.
+  const slides = useMemo(() => items.flatMap((project, projectIndex) => {
+    const photos = project.photos?.length ? project.photos : [{ src: project.image, alt: project.alt }];
+    return photos.map((photo, photoIndex) => ({ ...photo, project, projectIndex, photoIndex, photoCount: photos.length }));
+  }), [items]);
+  const current = active === null ? null : slides[active];
   // The featured first card takes 2 cells on tablet and 4 (2×2) on desktop.
   // With a single project the free space on desktop is the column beside it, two rows tall.
   const filler = items.length === 1
@@ -34,16 +39,16 @@ export default function ProjectsGallery({ limit }: { limit?: number }) {
     closeRef.current?.focus();
     const key = (event: KeyboardEvent) => {
       if (event.key === "Escape") setActive(null);
-      if (event.key === "ArrowRight") setActive(index => index === null ? null : (index + 1) % items.length);
-      if (event.key === "ArrowLeft") setActive(index => index === null ? null : (index - 1 + items.length) % items.length);
+      if (event.key === "ArrowRight") setActive(index => index === null ? null : (index + 1) % slides.length);
+      if (event.key === "ArrowLeft") setActive(index => index === null ? null : (index - 1 + slides.length) % slides.length);
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [active, items.length]);
+  }, [active, slides.length]);
 
   useEffect(() => { if (active === null) opener.current?.focus(); }, [active]);
 
-  return <section id="projects" className="bg-white py-20 md:py-28"><div className="site-container">
+  return <section id="projects" className="bg-white py-14 md:py-20"><div className="site-container">
     <Reveal><div className="mb-10 grid gap-6 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
       <div><p className="eyebrow">Selected work</p><h2 className="section-title mt-4">Projects that <span className="italic text-brand-orange">make an impression.</span></h2></div>
       <p className="lead max-w-xl lg:justify-self-end">Product launches, golf championships, corporate ceremonies and weddings—built for brands that can’t afford a second take.</p>
@@ -61,9 +66,10 @@ export default function ProjectsGallery({ limit }: { limit?: number }) {
         {items.map((item, index) => {
           const featured = index === 0;
           return <motion.li layout key={item.title} initial={{ opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .97 }} transition={{ duration: .25 }} className={featured ? "sm:col-span-2 lg:row-span-2" : ""}>
-            <button type="button" onClick={event => { opener.current = event.currentTarget; setActive(index); }} className="group relative block h-full w-full overflow-hidden rounded-[1.4rem] bg-brand-midnight text-left">
+            <button type="button" onClick={event => { opener.current = event.currentTarget; setActive(slides.findIndex(slide => slide.projectIndex === index)); }} className="group relative block h-full w-full overflow-hidden rounded-2xl bg-brand-midnight text-left">
               <Image src={item.image} alt={item.alt} fill sizes={featured ? "(max-width: 1024px) 90vw, 62vw" : "(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"} className="scale-[1.03] object-cover transition duration-700 group-hover:scale-[1.07]" />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#041832]/95 via-[#041832]/45 via-35% to-transparent" />
+              {(item.photos?.length ?? 0) > 1 && <span className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md"><Images size={13} aria-hidden="true" />{item.photos!.length} photos</span>}
               <span aria-hidden="true" className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white scale-75 opacity-0 backdrop-blur-md transition duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:opacity-100"><Maximize2 size={16} /></span>
               <div className="absolute inset-x-0 bottom-0 p-5 text-white transition-transform duration-500 ease-out group-hover:-translate-y-1.5 md:p-6">
                 <span className="text-[11px] font-bold uppercase tracking-[.14em] text-brand-amber">{item.category}</span>
@@ -79,18 +85,19 @@ export default function ProjectsGallery({ limit }: { limit?: number }) {
 
     {limit && <div className="mt-10 text-center"><Link href="/projects" className="btn-outline group">View all projects <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></Link></div>}
 
-    <AnimatePresence>{current && <motion.div data-lenis-prevent role="dialog" aria-modal="true" aria-label={`${current.title} project image`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[120] flex items-center justify-center bg-[#041832]/95 p-4 sm:p-8" onClick={() => setActive(null)}>
+    <AnimatePresence>{current && <motion.div data-lenis-prevent role="dialog" aria-modal="true" aria-label={`${current.project.title} project image`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[120] flex items-center justify-center bg-[#041832]/95 p-4 sm:p-8" onClick={() => setActive(null)}>
       <button ref={closeRef} type="button" aria-label="Close project image" className="absolute right-5 top-5 z-10 grid h-12 w-12 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" onClick={() => setActive(null)}><X /></button>
-      {items.length > 1 && <button type="button" aria-label="Previous project" className="absolute left-3 top-1/2 z-10 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 sm:left-8" onClick={event => { event.stopPropagation(); setActive(index => index === null ? null : (index - 1 + items.length) % items.length); }}><ArrowLeft /></button>}
+      {slides.length > 1 && <button type="button" aria-label="Previous photo" className="absolute left-3 top-1/2 z-10 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 sm:left-8" onClick={event => { event.stopPropagation(); setActive(index => index === null ? null : (index - 1 + slides.length) % slides.length); }}><ArrowLeft /></button>}
       <div className="relative h-[78vh] w-full max-w-6xl" onClick={event => event.stopPropagation()}>
-        <Image src={current.image} alt={current.alt} fill sizes="95vw" className="object-contain" />
+        <Image key={current.src} src={current.src} alt={current.alt} fill sizes="95vw" className="object-contain" />
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#041832]/90 to-transparent px-4 pb-4 pt-14 text-center">
-          <p className="text-[11px] font-bold uppercase tracking-[.16em] text-brand-amber">{current.category}{current.location ? ` · ${current.location}` : ""}</p>
-          <h3 className="mt-1 font-display text-2xl text-white">{current.title}</h3>
-          <p className="mt-1 text-xs text-white/55 tabular-nums">{(active ?? 0) + 1} / {items.length}</p>
+          <p className="text-[11px] font-bold uppercase tracking-[.16em] text-brand-amber">{current.project.category}{current.project.location ? ` · ${current.project.location}` : ""}</p>
+          <h3 className="mt-1 font-display text-2xl text-white">{current.project.title}</h3>
+          {current.project.summary && current.photoIndex === 0 && <p className="mx-auto mt-2 hidden max-w-3xl text-sm leading-relaxed text-white/75 md:block">{current.project.summary}</p>}
+          <p className="mt-1 text-xs text-white/55 tabular-nums">{current.photoCount > 1 ? `Photo ${current.photoIndex + 1} of ${current.photoCount} · ` : ""}Project {current.projectIndex + 1} / {items.length}</p>
         </div>
       </div>
-      {items.length > 1 && <button type="button" aria-label="Next project" className="absolute right-3 top-1/2 z-10 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 sm:right-8" onClick={event => { event.stopPropagation(); setActive(index => index === null ? null : (index + 1) % items.length); }}><ArrowRight /></button>}
+      {slides.length > 1 && <button type="button" aria-label="Next photo" className="absolute right-3 top-1/2 z-10 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 sm:right-8" onClick={event => { event.stopPropagation(); setActive(index => index === null ? null : (index + 1) % slides.length); }}><ArrowRight /></button>}
     </motion.div>}</AnimatePresence>
   </div></section>;
 }

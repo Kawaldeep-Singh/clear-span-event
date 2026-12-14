@@ -76,7 +76,7 @@ function Shell({ label, onClose, wide, children }: { label: string; onClose: () 
     <button type="button" tabIndex={-1} aria-label="Close" onClick={onClose} className="absolute inset-0 cursor-default bg-[#041832]/70 backdrop-blur-[3px]" />
     <motion.div ref={panel} role="dialog" aria-modal="true" aria-label={label} data-lenis-prevent
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 40, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: 30, scale: .98 }} transition={{ type: "spring", stiffness: 380, damping: 34 }}
-      className={`relative flex max-h-[92svh] w-full flex-col overflow-hidden rounded-t-[1.75rem] bg-white shadow-[0_30px_90px_rgba(4,24,50,.45)] sm:max-h-[90vh] sm:rounded-[1.75rem] ${wide ? "sm:max-w-3xl" : "sm:max-w-lg"}`}>
+      className={`relative flex max-h-[92svh] w-full flex-col overflow-hidden rounded-t-[1.75rem] bg-white shadow-[0_30px_90px_rgba(4,24,50,.45)] sm:max-h-[90vh] sm:rounded-2xl ${wide ? "sm:max-w-3xl" : "sm:max-w-lg"}`}>
       <span aria-hidden="true" className="absolute left-1/2 top-2 z-10 h-1 w-10 -translate-x-1/2 rounded-full bg-white/40 sm:hidden" />
       {children}
     </motion.div>

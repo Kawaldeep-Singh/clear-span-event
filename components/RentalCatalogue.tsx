@@ -29,9 +29,9 @@ export default function RentalCatalogue({ id, eyebrow, title, accent, descriptio
   const visible = useMemo(() => filter === "All" ? items : items.filter(item => item.category === filter), [filter, items]);
   const count = (category: string) => category === "All" ? items.length : items.filter(item => item.category === category).length;
 
-  return <section id={id} className={`${tone === "warm" ? "bg-brand-warm" : "bg-white"} scroll-mt-24 py-20 md:py-28`}><div className="site-container">
+  return <section id={id} className={`${tone === "warm" ? "bg-brand-warm" : "bg-white"} scroll-mt-24 py-14 md:py-20`}><div className="site-container">
     <Reveal><div className="grid gap-6 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
-      <div><p className="eyebrow">{eyebrow}</p><h2 className="section-title mt-4">{title} <span className="italic text-brand-orange">{accent}</span></h2></div>
+      <div><p className="eyebrow">{eyebrow}</p><h2 className="section-title mt-4">{title} <span>{accent}</span></h2></div>
       <p className="lead max-w-xl lg:justify-self-end">{description}</p>
     </div></Reveal>
 
@@ -50,7 +50,7 @@ export default function RentalCatalogue({ id, eyebrow, title, accent, descriptio
           const added = has(item.name);
           const contain = (item.fit ?? (item.stock ? "contain" : "cover")) === "contain";
           return <motion.li layout={!reduce} key={item.id} initial={reduce ? false : { opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} exit={reduce ? undefined : { opacity: 0, scale: .97 }} transition={{ duration: .22 }}>
-            <article className={`group flex h-full flex-col overflow-hidden rounded-[1.25rem] border bg-white transition duration-300 hover:-translate-y-1 hover:shadow-card ${added ? "border-brand-orange/60 ring-2 ring-brand-orange/20" : "border-brand-midnight/[.08]"}`}>
+            <article className={`group flex h-full flex-col overflow-hidden rounded-2xl border bg-white transition duration-300 hover:-translate-y-1 hover:shadow-card ${added ? "border-brand-orange/60 ring-2 ring-brand-orange/20" : "border-brand-midnight/[.08]"}`}>
               <div className={`relative aspect-[4/3] overflow-hidden ${contain ? "bg-[#F7F5F1]" : "bg-brand-midnight"}`}>
                 <Image src={item.image} alt={item.alt} fill sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, (max-width: 1280px) 30vw, 22vw" className={`${contain ? "object-contain p-5 mix-blend-multiply" : "object-cover"} transition duration-500 group-hover:scale-[1.04]`} />
                 <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-brand-midnight shadow-sm backdrop-blur">{item.category}</span>

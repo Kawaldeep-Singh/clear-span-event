@@ -18,14 +18,14 @@ export default function Preloader() {
     let seen = false;
     try { seen = Boolean(localStorage.getItem(SEEN_KEY)); localStorage.setItem(SEEN_KEY, "1"); } catch { /* storage blocked: show it as before */ }
     if (seen) { setVisible(false); return; }
-    const timer = window.setTimeout(() => setVisible(false), reduceMotion ? 180 : 1250);
+    const timer = window.setTimeout(() => setVisible(false), reduceMotion ? 180 : 750);
     return () => window.clearTimeout(timer);
   }, [reduceMotion]);
 
   return <>
   <script dangerouslySetInnerHTML={{ __html: skipScript }} />
   <AnimatePresence>
-    {visible && <motion.div data-preloader role="status" aria-label="Making room for moments that matter" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? .12 : .45, ease: "easeInOut" }} className="fixed inset-0 z-[1000] grid place-items-center overflow-hidden bg-[#FBF8F2] text-brand-midnight">
+    {visible && <motion.div data-preloader role="status" aria-label="Making room for moments that matter" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? .12 : .3, ease: "easeInOut" }} className="fixed inset-0 z-[1000] grid place-items-center overflow-hidden bg-[#FBF8F2] text-brand-midnight">
       <div aria-hidden="true" className="absolute -left-28 -top-32 h-[26rem] w-[26rem] rounded-full bg-brand-sky/15 blur-[100px]" />
       <div aria-hidden="true" className="absolute -bottom-40 -right-28 h-[30rem] w-[30rem] rounded-full bg-brand-orange/15 blur-[110px]" />
       <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,194,14,.12),transparent_55%)]" />
@@ -38,7 +38,7 @@ export default function Preloader() {
         <p className="max-w-[24rem] font-display text-[1.55rem] font-medium leading-tight tracking-[-.025em] text-brand-midnight sm:text-[1.8rem]">Making room for <span className="italic text-brand-orange">moments that matter.</span></p>
         <p className="mt-3 text-[10px] font-medium tracking-[.09em] text-brand-midnight/55">German marquees <span aria-hidden="true" className="mx-2 inline-block h-1 w-1 rounded-full bg-brand-orange align-middle" /> Pagodas <span aria-hidden="true" className="mx-2 inline-block h-1 w-1 rounded-full bg-brand-orange align-middle" /> Turnkey builds</p>
         <div className="mt-8 h-[3px] w-40 overflow-hidden rounded-full bg-brand-midnight/10">
-          {!reduceMotion && <motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.1, ease: "easeInOut" }} className="block h-full origin-left rounded-full bg-gradient-to-r from-brand-orange to-brand-amber" />}
+          {!reduceMotion && <motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: .65, ease: "easeInOut" }} className="block h-full origin-left rounded-full bg-gradient-to-r from-brand-orange to-brand-amber" />}
         </div>
       </div>
     </motion.div>}
