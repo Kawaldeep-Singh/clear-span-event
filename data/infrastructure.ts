@@ -21,6 +21,7 @@ const biennale = "/images/projects/india-biennale-26";
 const fairmont = "/images/projects/fairmont-udaipur";
 const tiago = "/images/projects/tata-tiago";
 
+// Starting set only: once projects are saved in the admin panel (/admin/projects), the website shows those instead.
 export const projectGallery: Project[] = [
   {
     title: "The India Biennale’26",

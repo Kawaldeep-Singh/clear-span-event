@@ -2,10 +2,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ExternalLink, Image as ImageIcon, Inbox, LayoutTemplate, LogOut, Phone } from "lucide-react";
+import { ExternalLink, Image as ImageIcon, Images, Inbox, LayoutTemplate, LogOut, Phone } from "lucide-react";
 
 const links = [
   { href: "/admin/leads", label: "Leads", icon: Inbox },
+  { href: "/admin/projects", label: "Projects", icon: Images },
   { href: "/admin/hero", label: "Hero section", icon: LayoutTemplate },
   { href: "/admin/settings", label: "Contact details", icon: Phone },
   { href: "/admin/popup", label: "Website popup", icon: ImageIcon }
