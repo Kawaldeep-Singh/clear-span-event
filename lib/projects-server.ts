@@ -30,6 +30,16 @@ const defaultProjects: ProjectsValue = {
   categories: projectGroups.filter(name => name !== "All")
 };
 
+/** The old "Games" tab is now part of "Sports & golf"; this also moves projects saved from the admin panel before the merge. */
+function mergeGamesTab(value: ProjectsValue): ProjectsValue {
+  const from = "Games", into = "Sports & golf";
+  if (!value.categories.includes(from) || !value.categories.includes(into)) return value;
+  return {
+    projects: value.projects.map(item => item.group === from ? { ...item, group: into } : item),
+    categories: value.categories.filter(name => name !== from)
+  };
+}
+
 // Cached until an admin saves (revalidateTag). Throws on a database error, so a failure is never cached.
 const readCached = unstable_cache(
   async (): Promise<ProjectsValue | null> => (await (await projectsCollection()).findOne({ _id: DOC_ID }))?.value ?? null,
@@ -41,6 +51,7 @@ export async function getPublicProjects(): Promise<ProjectsValue> {
   let value = defaultProjects;
   try { value = (await readCached()) ?? defaultProjects; }
   catch (error) { console.error("[projects] using defaults:", (error as Error).message); }
+  value = mergeGamesTab(value);
   const projects = value.projects.filter(item => !item.hidden);
   return { projects, categories: value.categories.filter(name => projects.some(item => item.group === name)) };
 }
@@ -53,7 +64,7 @@ async function photoUsage(): Promise<PhotoUsage> {
 /** Always fresh, for the admin panel. Throws if the database is unreachable, so defaults are never edited by mistake. */
 export async function getProjectsState(): Promise<ProjectsState> {
   const [doc, usage] = await Promise.all([(await projectsCollection()).findOne({ _id: DOC_ID }), photoUsage()]);
-  return { ...(doc?.value ?? defaultProjects), rev: doc?.rev ?? 0, usage };
+  return { ...mergeGamesTab(doc?.value ?? defaultProjects), rev: doc?.rev ?? 0, usage };
 }
 
 /** Saves the whole list. Returns null if someone else saved since `rev` was loaded. */

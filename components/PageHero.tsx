@@ -9,7 +9,7 @@ import { absoluteUrl } from "@/lib/seo";
 import JsonLd from "./JsonLd";
 
 export default async function PageHero({ crumb, eyebrow, title, copy, image, alt }: { crumb: string; eyebrow: string; title: string; copy: string; image: string; alt: string }) {
-  const primary = (await getSiteSettings()).phones[0];
+  const { mainPhone } = await getSiteSettings();
   const path = site.nav.find(item => item.label === crumb)?.href;
   return <section className="relative isolate overflow-hidden bg-brand-midnight text-white">
     {path && <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -29,7 +29,7 @@ export default async function PageHero({ crumb, eyebrow, title, copy, image, alt
         <p className="mt-5 max-w-xl text-base leading-7 text-white/80 md:text-lg md:leading-8">{copy}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link href="/contact" data-quote className="btn-primary group">Get a quote <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></Link>
-          <a href={telHref(primary.phone)} className="btn-glass"><Phone size={16} aria-hidden="true" /> {primary.phone}</a>
+          <a href={telHref(mainPhone)} className="btn-glass"><Phone size={16} aria-hidden="true" /> {mainPhone}</a>
         </div>
       </Reveal>
     </div>

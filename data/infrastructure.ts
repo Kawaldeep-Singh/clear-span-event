@@ -11,7 +11,7 @@ export const turnkeySolutions = [
   { title: "Mobile toilets", copy: "Portable washrooms delivered as part of the event setup." }
 ];
 
-export const projectGroups = ["All", "Government & culture", "Corporate & conferences", "Launches & activations", "Vehicle launches", "Sales Gallery", "Games", "Sports & golf", "Weddings & social", "Hospitality & dining"] as const;
+export const projectGroups = ["All", "Government & culture", "Corporate & conferences", "Launches & activations", "Vehicle launches", "Sales Gallery", "Sports & golf", "Weddings & social", "Hospitality & dining"] as const;
 export type ProjectGroup = Exclude<(typeof projectGroups)[number], "All">;
 
 export type ProjectPhoto = { src: string; alt: string };
@@ -61,7 +61,7 @@ export const projectGallery: Project[] = [
   },
   { title: "Porsche Macan showcase", category: "Vehicle launch", group: "Vehicle launches", image: "/images/projects/page18_1.jpg", alt: "Porsche Macan and Taycan displayed inside a marquee" },
   { title: "Garnier Green Science Lab", category: "Brand activation", group: "Launches & activations", location: "Delhi NCR", image: "/images/projects/page26_2.jpg", alt: "Garnier branded glass-walled activation pavilion" },
-  { title: "Khelo India Games", category: "Sports event venue", group: "Games", location: "Rajasthan", image: "/images/projects/khelo-india/venue-aerial.jpg", alt: "Aerial view of a long white clear-span marquee with Khelo India branding and green turf" },
+  { title: "Khelo India Games", category: "Sports event venue", group: "Sports & golf", location: "Rajasthan", image: "/images/projects/khelo-india/venue-aerial.jpg", alt: "Aerial view of a long white clear-span marquee with Khelo India branding and green turf" },
   { title: "Zelestra solar milestone", category: "Corporate event", group: "Corporate & conferences", image: "/images/projects/page13_2.jpg", alt: "Zelestra branded marquee at a solar power site" },
   { title: "IGWC 2025 conference", category: "Conference & dining", group: "Corporate & conferences", image: "/images/projects/page15_1.jpg", alt: "Conference dining marquee with blue and white table settings" },
   { title: "Hero MotoCorp pagoda village", category: "Corporate hospitality", group: "Sports & golf", image: "/images/projects/page21_1.jpg", alt: "Row of branded Hero MotoCorp pagodas around a lawn" },

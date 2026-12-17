@@ -147,7 +147,7 @@ function ThanksDialog({ summary, onClose, onAnother }: { summary: QuoteSummary; 
         <p className="mt-0.5 text-xs leading-5 text-slate-600">Send this brief on WhatsApp or call us directly.</p>
         <div className="mt-3 grid grid-cols-2 gap-2.5">
           <a href={whatsappLink(settings.whatsapp, summary)} target="_blank" rel="noreferrer" data-autofocus className="btn min-h-[46px] bg-[#20bd5a] px-4 text-white hover:-translate-y-0.5 hover:bg-[#159e48]"><MessageCircle size={16} aria-hidden="true" /> WhatsApp</a>
-          <a href={telHref(settings.phones[0].phone)} className="btn min-h-[46px] bg-brand-midnight px-4 text-white hover:-translate-y-0.5 hover:bg-brand-navy"><Phone size={16} aria-hidden="true" /> Call us</a>
+          <a href={telHref(settings.mainPhone)} className="btn min-h-[46px] bg-brand-midnight px-4 text-white hover:-translate-y-0.5 hover:bg-brand-navy"><Phone size={16} aria-hidden="true" /> Call us</a>
         </div>
       </div>
 

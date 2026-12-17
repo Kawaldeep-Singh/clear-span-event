@@ -7,10 +7,9 @@ const base = "group relative grid h-12 w-12 place-items-center rounded-full bord
 
 export default async function FloatingContact() {
   const settings = await getSiteSettings();
-  const primary = settings.phones[0];
   return <div className="fixed bottom-5 right-4 z-40 flex flex-col items-center gap-3 md:right-5">
-    <a href={telHref(primary.phone)} aria-label={`Call Clear Span Events on ${primary.phone}`} className={`${base} bg-brand-orange shadow-orange-900/25 hover:bg-[#dc5d0d]`}>
-      <span aria-hidden="true" className={tip}>Call {primary.phone}</span>
+    <a href={telHref(settings.mainPhone)} aria-label={`Call Clear Span Events on ${settings.mainPhone}`} className={`${base} bg-brand-orange shadow-orange-900/25 hover:bg-[#dc5d0d]`}>
+      <span aria-hidden="true" className={tip}>Call {settings.mainPhone}</span>
       <Phone size={21} aria-hidden="true" className="transition-transform duration-300 group-hover:-rotate-12 md:size-[22px]" />
     </a>
     <a href={whatsappHref(settings.whatsapp)} target="_blank" rel="noreferrer" aria-label="Chat with Clear Span Events on WhatsApp" className={`${base} pulse-ring isolate bg-[#20bd5a] shadow-green-950/25 hover:bg-[#159e48]`}>

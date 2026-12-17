@@ -23,7 +23,7 @@ export default function BusinessSchema({ settings }: { settings: SiteSettings })
     logo: absoluteUrl("/logo-transparent.png"),
     image: absoluteUrl("/og-image.jpg"),
     description: "Imported German marquees and turnkey temporary event infrastructure, delivered across 9 states. ISO 9001:2015 certified.",
-    telephone: settings.phones[0]?.phone,
+    telephone: settings.mainPhone,
     email: settings.email,
     address: { "@type": "PostalAddress", streetAddress: settings.address, addressLocality: "New Delhi", addressRegion: "Delhi", ...(postalCode ? { postalCode } : {}), addressCountry: "IN" },
     ...(settings.corporateAddress ? { location: { "@type": "Place", name: "Corporate office", address: settings.corporateAddress } } : {}),

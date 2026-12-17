@@ -2,7 +2,8 @@ import { companyAddress, contacts, corporateAddress } from "@/data/infrastructur
 import { site } from "@/data/site";
 
 export type ContactPerson = { name: string; phone: string; email: string };
-export type SiteSettings = { phones: ContactPerson[]; whatsapp: string; email: string; corporateAddress: string; address: string };
+/** mainPhone: company number on every Call button. phones: named people listed in the contact section and footer. */
+export type SiteSettings = { mainPhone: string; phones: ContactPerson[]; whatsapp: string; email: string; corporateAddress: string; address: string };
 export type PopupFrequency = "session" | "daily" | "always";
 export type PopupSettings = {
   enabled: boolean;
@@ -38,6 +39,7 @@ export const HERO_TAG = "hero-settings";
 export const DEFAULT_HERO_IMAGE = "/images/structures/hero-marquee-4k.jpg";
 
 export const defaultSiteSettings: SiteSettings = {
+  mainPhone: site.contact.phone,
   phones: contacts.map(({ name, phone, email }) => ({ name, phone, email })),
   whatsapp: site.contact.whatsapp.replace(/\D/g, ""),
   email: site.contact.email,
@@ -101,8 +103,11 @@ export function normalizeSiteSettings(input: unknown): SiteSettings {
   const phones = Array.isArray(raw.phones)
     ? raw.phones.map(item => ({ name: clean((item as ContactPerson)?.name, 60), phone: clean((item as ContactPerson)?.phone, 24), email: clean((item as ContactPerson)?.email, 120) })).filter(item => item.phone.replace(/\D/g, "").length >= 8).slice(0, 5)
     : [];
-  const whatsapp = clean(raw.whatsapp, 20).replace(/\D/g, "");
+  const mainPhone = clean(raw.mainPhone, 24);
+  // Details saved before mainPhone existed still hold the old WhatsApp number, so those use the new default.
+  const whatsapp = raw.mainPhone === undefined ? "" : clean(raw.whatsapp, 20).replace(/\D/g, "");
   return {
+    mainPhone: mainPhone.replace(/\D/g, "").length >= 8 ? mainPhone : defaultSiteSettings.mainPhone,
     phones: phones.length ? phones : defaultSiteSettings.phones,
     whatsapp: whatsapp.length >= 10 ? whatsapp : defaultSiteSettings.whatsapp,
     email: clean(raw.email, 120) || defaultSiteSettings.email,

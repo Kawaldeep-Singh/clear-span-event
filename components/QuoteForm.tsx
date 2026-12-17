@@ -35,7 +35,6 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
   const shortlist = useEnquiryItems();
   const quote = useQuote();
   const settings = useSiteSettings();
-  const primary = settings.phones[0];
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
@@ -78,7 +77,7 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
   if (sent) return <div role="status" className="flex h-full min-h-[360px] flex-col items-center justify-center text-center">
     <span className="grid h-14 w-14 place-items-center rounded-full bg-green-50 text-green-600"><CheckCircle2 size={28} aria-hidden="true" /></span>
     <h3 className="mt-5 font-display text-2xl font-semibold text-brand-midnight">Thanks—your brief is ready.</h3>
-    <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600">Our team will call you shortly. For anything urgent, call {primary.name ? `${primary.name} at` : "us on"} <a href={telHref(primary.phone)} className="font-semibold text-brand-midnight underline underline-offset-2">{primary.phone}</a>.</p>
+    <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600">Our team will call you shortly. For anything urgent, call us on <a href={telHref(settings.mainPhone)} className="font-semibold text-brand-midnight underline underline-offset-2">{settings.mainPhone}</a>.</p>
     <button type="button" onClick={() => setSent(false)} className="btn-outline mt-6">Send another enquiry</button>
   </div>;
 
@@ -129,7 +128,7 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
     </p>}
 
     <div className="mt-6 flex flex-col-reverse gap-4 border-t border-brand-midnight/[.08] pt-5 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-xs leading-5 text-slate-500 sm:max-w-sm">We usually reply within a working day. Prefer to talk? Call <a href={telHref(primary.phone)} className="font-semibold text-brand-midnight">{primary.phone}</a>.</p>
+      <p className="text-xs leading-5 text-slate-500 sm:max-w-sm">We usually reply within a working day. Prefer to talk? Call <a href={telHref(settings.mainPhone)} className="font-semibold text-brand-midnight">{settings.mainPhone}</a>.</p>
       <button type="submit" disabled={sending} className="btn-primary group w-full shrink-0 px-7 disabled:cursor-wait disabled:opacity-80 sm:w-auto">
         {sending ? <><Loader2 size={16} aria-hidden="true" className="animate-spin" /> Sending…</> : <>Request a quote <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></>}
       </button>

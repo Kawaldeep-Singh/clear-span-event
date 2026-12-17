@@ -17,7 +17,7 @@ export default async function Contact() {
             <p className="mt-3 text-sm leading-6 text-white/70">Share the basics—our team will come back with structure options and a quote.</p>
 
             <div className="mt-6 grid grid-cols-2 gap-2.5">
-              <a href={telHref(settings.phones[0].phone)} className="btn min-h-[46px] bg-white px-4 text-brand-midnight hover:bg-brand-warm"><Phone size={16} aria-hidden="true" /> Call</a>
+              <a href={telHref(settings.mainPhone)} className="btn min-h-[46px] bg-white px-4 text-brand-midnight hover:bg-brand-warm"><Phone size={16} aria-hidden="true" /> Call</a>
               <a href={whatsappHref(settings.whatsapp)} target="_blank" rel="noreferrer" className="btn min-h-[46px] bg-[#1fa855] px-4 text-white hover:bg-[#178f47]"><MessageCircle size={16} aria-hidden="true" /> WhatsApp</a>
             </div>
 

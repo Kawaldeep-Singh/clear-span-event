@@ -3,11 +3,11 @@ export const site = {
   name: "Clear Span Events Pvt. Ltd.",
   tagline: "Imported German Marquees. Turnkey Event Infrastructure.",
   contact: {
-    phone: "+91 74284 33320",
+    phone: "+91 74284 33317",
     email: "info@clearspanevents.com",
     address: "Property No. 55, 2nd Floor, Lane-2, Westend Marg, Near Saket Metro, Saidulajaib, New Delhi 110030",
     hours: "",
-    whatsapp: "https://wa.me/917428433320",
+    whatsapp: "https://wa.me/917428433317",
     mapLabel: "Saidulajaib, New Delhi 110030"
   },
   nav: [{ label: "Home", href: "/" }, { label: "About", href: "/about" }, { label: "Marquees", href: "/marquees" }, { label: "Projects", href: "/projects" }, { label: "Turnkey", href: "/turnkey" }, { label: "Furniture", href: "/furniture" }, { label: "Washrooms", href: "/washrooms" }, { label: "Contact", href: "/contact" }],

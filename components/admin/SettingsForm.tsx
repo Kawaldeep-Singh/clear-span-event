@@ -43,10 +43,14 @@ export default function SettingsForm({ initial }: { initial: SiteSettings }) {
     <p className="mt-1 text-sm text-slate-500">These show in the header buttons, contact section, footer and the floating Call / WhatsApp buttons.</p>
 
     <div className="mt-6 space-y-5">
-      <AdminCard title="Phone numbers" hint="The first number is used for the Call buttons across the website.">
+      <AdminCard title="Main phone number" hint="Used for every Call button across the website.">
+        <input aria-label="Main phone number" value={settings.mainPhone} onChange={event => setSettings(s => ({ ...s, mainPhone: event.target.value }))} required inputMode="tel" pattern="[0-9+() \-]{8,}" placeholder="+91 74284 33317" className={`${adminInput} max-w-xs`} />
+      </AdminCard>
+
+      <AdminCard title="Contact people" hint="Shown with their names in the contact section and footer.">
         <ul className="space-y-3">
           {settings.phones.map((person, index) => <li key={index} className="grid gap-2 rounded-xl bg-slate-50 p-3 sm:grid-cols-[1fr_1fr_1.4fr_auto] sm:items-end sm:bg-transparent sm:p-0">
-            <label><span className="mb-1 block text-xs font-semibold text-slate-500">{index === 0 ? "Name (main contact)" : "Name"}</span><input value={person.name} onChange={event => setPhone(index, "name", event.target.value)} placeholder="Contact person" className={adminInput} /></label>
+            <label><span className="mb-1 block text-xs font-semibold text-slate-500">Name</span><input value={person.name} onChange={event => setPhone(index, "name", event.target.value)} placeholder="Contact person" className={adminInput} /></label>
             <label><span className="mb-1 block text-xs font-semibold text-slate-500">Phone</span><input value={person.phone} onChange={event => setPhone(index, "phone", event.target.value)} required inputMode="tel" pattern="[0-9+() \-]{8,}" placeholder="+91 98765 43210" className={adminInput} /></label>
             <label><span className="mb-1 block text-xs font-semibold text-slate-500">Email (optional)</span><input type="email" value={person.email} onChange={event => setPhone(index, "email", event.target.value)} placeholder="name@clearspanevents.com" className={adminInput} /></label>
             <button type="button" disabled={settings.phones.length === 1} onClick={() => setSettings(s => ({ ...s, phones: s.phones.filter((_, i) => i !== index) }))} aria-label={`Remove ${person.name || "this number"}`} className="grid h-11 w-11 place-items-center justify-self-end rounded-xl text-slate-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-30 disabled:hover:bg-transparent"><Trash2 size={17} /></button>
@@ -55,8 +59,8 @@ export default function SettingsForm({ initial }: { initial: SiteSettings }) {
         {settings.phones.length < 5 && <button type="button" onClick={() => setSettings(s => ({ ...s, phones: [...s.phones, { name: "", phone: "", email: "" }] }))} className="mt-3 inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-brand-navy hover:bg-slate-100"><Plus size={16} aria-hidden="true" /> Add number</button>}
       </AdminCard>
 
-      <AdminCard title="WhatsApp" hint="Number with country code, e.g. 917428433320 (91 for India).">
-        <input value={settings.whatsapp} onChange={event => setSettings(s => ({ ...s, whatsapp: event.target.value }))} required inputMode="numeric" pattern="[0-9 +]{10,}" placeholder="917428433320" className={`${adminInput} max-w-xs`} />
+      <AdminCard title="WhatsApp" hint="Every WhatsApp button opens a chat with this number. Number with country code, e.g. 917428433317 (91 for India).">
+        <input value={settings.whatsapp} onChange={event => setSettings(s => ({ ...s, whatsapp: event.target.value }))} required inputMode="numeric" pattern="[0-9 +]{10,}" placeholder="917428433317" className={`${adminInput} max-w-xs`} />
       </AdminCard>
 
       <AdminCard title="Email & address">
