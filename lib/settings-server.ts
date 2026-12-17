@@ -18,7 +18,7 @@ async function readSetting(id: string) {
 export const getSiteSettings = unstable_cache(async (): Promise<SiteSettings> => {
   try { return normalizeSiteSettings(await readSetting("site")); }
   catch (error) { console.error("[settings] using defaults:", (error as Error).message); return defaultSiteSettings; }
-}, ["site-settings-v1"], { tags: [SETTINGS_TAG], revalidate: 3600 });
+}, ["site-settings-v4"], { tags: [SETTINGS_TAG], revalidate: 3600 });
 
 export const getPopupSettings = unstable_cache(async (): Promise<PopupSettings> => {
   try { return normalizePopupSettings(await readSetting("popup")); }

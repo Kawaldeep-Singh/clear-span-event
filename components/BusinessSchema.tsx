@@ -26,8 +26,9 @@ export default function BusinessSchema({ settings }: { settings: SiteSettings })
     telephone: settings.phones[0]?.phone,
     email: settings.email,
     address: { "@type": "PostalAddress", streetAddress: settings.address, addressLocality: "New Delhi", addressRegion: "Delhi", ...(postalCode ? { postalCode } : {}), addressCountry: "IN" },
+    ...(settings.corporateAddress ? { location: { "@type": "Place", name: "Corporate office", address: settings.corporateAddress } } : {}),
     areaServed: { "@type": "Country", name: "India" },
-    contactPoint: settings.phones.map(person => ({ "@type": "ContactPoint", telephone: person.phone, contactType: "sales", areaServed: "IN", availableLanguage: ["en", "hi"], ...(person.name ? { name: person.name } : {}) })),
+    contactPoint: settings.phones.map(person => ({ "@type": "ContactPoint", telephone: person.phone, contactType: "sales", areaServed: "IN", availableLanguage: ["en", "hi"], ...(person.name ? { name: person.name } : {}), ...(person.email ? { email: person.email } : {}) })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Event infrastructure services",

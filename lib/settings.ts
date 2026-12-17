@@ -1,8 +1,8 @@
-import { companyAddress, contacts } from "@/data/infrastructure";
+import { companyAddress, contacts, corporateAddress } from "@/data/infrastructure";
 import { site } from "@/data/site";
 
-export type ContactPerson = { name: string; phone: string };
-export type SiteSettings = { phones: ContactPerson[]; whatsapp: string; email: string; address: string };
+export type ContactPerson = { name: string; phone: string; email: string };
+export type SiteSettings = { phones: ContactPerson[]; whatsapp: string; email: string; corporateAddress: string; address: string };
 export type PopupFrequency = "session" | "daily" | "always";
 export type PopupSettings = {
   enabled: boolean;
@@ -38,9 +38,10 @@ export const HERO_TAG = "hero-settings";
 export const DEFAULT_HERO_IMAGE = "/images/structures/hero-marquee-4k.jpg";
 
 export const defaultSiteSettings: SiteSettings = {
-  phones: contacts.map(({ name, phone }) => ({ name, phone })),
+  phones: contacts.map(({ name, phone, email }) => ({ name, phone, email })),
   whatsapp: site.contact.whatsapp.replace(/\D/g, ""),
   email: site.contact.email,
+  corporateAddress,
   address: companyAddress
 };
 
@@ -98,13 +99,15 @@ export function normalizeHeroSettings(input: unknown): HeroSettings {
 export function normalizeSiteSettings(input: unknown): SiteSettings {
   const raw = (input ?? {}) as Partial<Record<keyof SiteSettings, unknown>>;
   const phones = Array.isArray(raw.phones)
-    ? raw.phones.map(item => ({ name: clean((item as ContactPerson)?.name, 60), phone: clean((item as ContactPerson)?.phone, 24) })).filter(item => item.phone.replace(/\D/g, "").length >= 8).slice(0, 5)
+    ? raw.phones.map(item => ({ name: clean((item as ContactPerson)?.name, 60), phone: clean((item as ContactPerson)?.phone, 24), email: clean((item as ContactPerson)?.email, 120) })).filter(item => item.phone.replace(/\D/g, "").length >= 8).slice(0, 5)
     : [];
   const whatsapp = clean(raw.whatsapp, 20).replace(/\D/g, "");
   return {
     phones: phones.length ? phones : defaultSiteSettings.phones,
     whatsapp: whatsapp.length >= 10 ? whatsapp : defaultSiteSettings.whatsapp,
     email: clean(raw.email, 120) || defaultSiteSettings.email,
+    // May be cleared on purpose; only missing means "use default".
+    corporateAddress: raw.corporateAddress === undefined ? defaultSiteSettings.corporateAddress : clean(raw.corporateAddress, 300),
     address: clean(raw.address, 300) || defaultSiteSettings.address
   };
 }

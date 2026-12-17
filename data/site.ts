@@ -3,11 +3,11 @@ export const site = {
   name: "Clear Span Events Pvt. Ltd.",
   tagline: "Imported German Marquees. Turnkey Event Infrastructure.",
   contact: {
-    phone: "+91 93100 91706",
+    phone: "+91 74284 33320",
     email: "info@clearspanevents.com",
     address: "Property No. 55, 2nd Floor, Lane-2, Westend Marg, Near Saket Metro, Saidulajaib, New Delhi 110030",
     hours: "",
-    whatsapp: "https://wa.me/919310091706",
+    whatsapp: "https://wa.me/917428433320",
     mapLabel: "Saidulajaib, New Delhi 110030"
   },
   nav: [{ label: "Home", href: "/" }, { label: "About", href: "/about" }, { label: "Marquees", href: "/marquees" }, { label: "Projects", href: "/projects" }, { label: "Turnkey", href: "/turnkey" }, { label: "Furniture", href: "/furniture" }, { label: "Washrooms", href: "/washrooms" }, { label: "Contact", href: "/contact" }],
@@ -89,7 +89,7 @@ export const site = {
   whatsappLabel: "WhatsApp us",
   steps: [
     { n: "01", title: "Tell us your event", copy: "Share your date, venue and the feeling you want to create." },
-    { n: "02", title: "Pick your setup", copy: "We’ll help shape a furniture and washroom package that fits." },
+    { n: "02", title: "Pick your setup", copy: "We’ll help shape the structure, interiors and add-ons that fit." },
     { n: "03", title: "We deliver & set up", copy: "Our team brings everything in and gets it event-ready." },
     { n: "04", title: "We collect after", copy: "Enjoy the moment. We’ll handle the pickup." }
   ],
@@ -97,7 +97,7 @@ export const site = {
   cta: { title: "Your venue. Ready for the moment.", copy: "Share your dates, city and structure requirements. We’ll help coordinate the build." },
   contactForm: { types: ["Wedding", "Corporate event", "Exhibition", "Brand activation", "Sports event", "Other"] },
   footer: { about: "Imported German marquees and complete temporary event infrastructure, backed by 15 years of on-ground delivery.", links: [{ label: "Marquees", href: "/marquees" }, { label: "Projects", href: "/projects" }, { label: "Turnkey", href: "/turnkey" }, { label: "About", href: "/about" }, { label: "Contact", href: "/contact" }] },
-  social: [{ label: "Instagram", href: "#contact" }, { label: "Facebook", href: "#contact" }, { label: "LinkedIn", href: "#contact" }]
+  social: [{ label: "Instagram", href: "/contact" }, { label: "Facebook", href: "/contact" }, { label: "LinkedIn", href: "/contact" }]
 };
 
 export function optionalEventPhoto(file: string) {

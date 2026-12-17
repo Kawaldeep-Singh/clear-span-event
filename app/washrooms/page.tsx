@@ -4,7 +4,6 @@ import WashroomShowcase from "@/components/WashroomShowcase";
 import WashroomGallery from "@/components/WashroomGallery";
 import RentalCatalogue from "@/components/RentalCatalogue";
 import { EnquiryProvider } from "@/components/Enquiry";
-import Contact from "@/components/Contact";
 import { eventEssentials } from "@/data/rentals";
 import { pageMetadata } from "@/lib/seo";
 
@@ -18,7 +17,6 @@ export default function WashroomsPage() {
       <WashroomShowcase/>
       <WashroomGallery/>
       <RentalCatalogue id="hygiene" tone="warm" eyebrow="Also available" title="Comfort & hygiene" accent="extras." description="Chemical toilets, hand-wash stations and tower ACs for large grounds, back-of-house and crew areas." categories={["All"]} items={hygiene}/>
-      <Contact/>
     </EnquiryProvider>
   </SiteShell>;
 }

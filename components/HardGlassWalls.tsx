@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 const walls = [
   { title: "Hard wall systems", copy: "A finished exterior for premium hospitality and event environments.", image: "/images/structures/page11_1.jpg", alt: "Temporary structure with solid hard-wall panels" },
   { title: "Glass walls", copy: "Bring daylight in while keeping the venue enclosed and composed.", image: "/images/structures/page09_3.jpg", alt: "Clear-span marquee with glazed wall panels" },
-  { title: "Glass-fronted venues", copy: "Create a welcoming arrival and a clear view into the event.", image: "/images/projects/page26_2.jpg", alt: "Glass-fronted Garnier activation pavilion" }
+  { title: "Glass-fronted venues", copy: "Create a welcoming arrival and a clear view into the event.", image: "/images/structures/page09_1.jpg", alt: "Marquee with a glass façade overlooking a flower garden" }
 ];
 
 export default function HardGlassWalls() {

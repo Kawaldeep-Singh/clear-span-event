@@ -1,9 +1,7 @@
 import Image from "next/image";
 import { ClipboardList, HardHat, Wrench } from "lucide-react";
 import Reveal from "./Reveal";
-import CountUp from "./CountUp";
 import { teamPhotos } from "@/data/infrastructure";
-import { site } from "@/data/site";
 
 const roles = [
   { icon: ClipboardList, title: "Planning", copy: "Layouts, timelines and site surveys" },
@@ -27,13 +25,6 @@ export default function TeamSection() {
           <span><span className="block font-semibold text-brand-midnight">{title}</span><span className="block text-sm text-slate-500">{copy}</span></span>
         </li>)}
       </ul>
-
-      <dl className="mt-8 grid grid-cols-3 divide-x divide-brand-midnight/10 border-t border-brand-midnight/10 pt-6">
-        {site.stats.slice(0, 3).map(stat => <div key={stat.label} className="px-4 first:pl-0">
-          <dd className="font-display text-2xl font-semibold text-brand-navy sm:text-3xl"><CountUp value={stat.value} /></dd>
-          <dt className="mt-1 text-xs font-semibold uppercase tracking-[.12em] text-slate-500">{stat.label}</dt>
-        </div>)}
-      </dl>
     </div></Reveal>
 
     <div className="grid grid-cols-3 gap-3 sm:gap-4">

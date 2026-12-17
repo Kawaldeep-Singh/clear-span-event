@@ -18,5 +18,5 @@ export const metadata = pageMetadata({ title: "German Marquees & Turnkey Event I
 
 export default async function Home() {
   const hero = await getHeroSettings();
-  return <><Preloader/><ScrollProgress/><div className="home-page-motion"><SiteShell><Hero hero={hero}/><Marquee/><AboutIntro/><MarqueeRange/><ProjectsGallery limit={6}/><TurnkeySolutions/><TurnkeyAddOns/><InstallationProcess/><CertificationSection/><Contact/></SiteShell></div></>;
+  return <><Preloader/><ScrollProgress/><div className="home-page-motion"><SiteShell><Hero hero={hero}/><Marquee/><AboutIntro/><MarqueeRange full/><ProjectsGallery limit={6}/><TurnkeySolutions/><TurnkeyAddOns/><InstallationProcess/><CertificationSection/><Contact/></SiteShell></div></>;
 }

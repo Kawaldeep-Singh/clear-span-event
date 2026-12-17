@@ -78,7 +78,7 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
   if (sent) return <div role="status" className="flex h-full min-h-[360px] flex-col items-center justify-center text-center">
     <span className="grid h-14 w-14 place-items-center rounded-full bg-green-50 text-green-600"><CheckCircle2 size={28} aria-hidden="true" /></span>
     <h3 className="mt-5 font-display text-2xl font-semibold text-brand-midnight">Thanks—your brief is ready.</h3>
-    <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600">Our team will call you shortly. For anything urgent, call {primary.name} at <a href={telHref(primary.phone)} className="font-semibold text-brand-midnight underline underline-offset-2">{primary.phone}</a>.</p>
+    <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600">Our team will call you shortly. For anything urgent, call {primary.name ? `${primary.name} at` : "us on"} <a href={telHref(primary.phone)} className="font-semibold text-brand-midnight underline underline-offset-2">{primary.phone}</a>.</p>
     <button type="button" onClick={() => setSent(false)} className="btn-outline mt-6">Send another enquiry</button>
   </div>;
 

@@ -11,13 +11,15 @@ export const turnkeySolutions = [
   { title: "Mobile toilets", copy: "Portable washrooms delivered as part of the event setup." }
 ];
 
-export const projectGroups = ["All", "Government & culture", "Corporate & conferences", "Launches & activations", "Sports & golf", "Weddings & social", "Hospitality & dining"] as const;
+export const projectGroups = ["All", "Government & culture", "Corporate & conferences", "Launches & activations", "Vehicle launches", "Sales Gallery", "Games", "Sports & golf", "Weddings & social", "Hospitality & dining"] as const;
 export type ProjectGroup = Exclude<(typeof projectGroups)[number], "All">;
 
 export type ProjectPhoto = { src: string; alt: string };
 export type Project = { title: string; category: string; group: ProjectGroup; location?: string; image: string; alt: string; summary?: string; photos?: ProjectPhoto[] };
 
 const biennale = "/images/projects/india-biennale-26";
+const fairmont = "/images/projects/fairmont-udaipur";
+const tiago = "/images/projects/tata-tiago";
 
 export const projectGallery: Project[] = [
   {
@@ -43,18 +45,44 @@ export const projectGallery: Project[] = [
   { title: "Vivo X200 Series", category: "Product launch pavilion", group: "Launches & activations", image: "/images/projects/page16_1.jpg", alt: "Vivo X200 Series launch pavilion with black branded gable" },
   { title: "Microsoft groundbreaking ceremony", category: "Corporate ceremony", group: "Corporate & conferences", location: "Noida", image: "/images/projects/page17_1.jpg", alt: "Microsoft groundbreaking ceremony marquee in Noida" },
   { title: "BMW Golf Cup", category: "Hospitality lounge", group: "Sports & golf", location: "Gurugram, Delhi NCR", image: "/images/projects/page24_2.jpg", alt: "Glass-walled BMW Golf Cup hospitality marquee on a golf course" },
-  { title: "Porsche Macan showcase", category: "Vehicle launch", group: "Launches & activations", image: "/images/projects/page18_1.jpg", alt: "Porsche Macan and Taycan displayed inside a marquee" },
+  {
+    title: "Tata Tiago launch",
+    category: "Vehicle launch",
+    group: "Vehicle launches",
+    image: `${tiago}/car-display.jpg`,
+    alt: "Orange Tata Tiago on display inside a marquee with The Next Gen Tiago branding",
+    photos: [
+      { src: `${tiago}/car-display.jpg`, alt: "Orange Tata Tiago on display inside a marquee with The Next Gen Tiago branding" },
+      { src: `${tiago}/launch-crowd.jpg`, alt: "Guests and media around the new Tata Tiago under a lighting truss in the launch marquee" },
+      { src: `${tiago}/hall-left.jpg`, alt: "Clear-span launch hall with green turf flooring and Tiago cars on display" },
+      { src: `${tiago}/hall-right.jpg`, alt: "Launch hall with lighting truss, display bays and a row of Tiago cars" }
+    ]
+  },
+  { title: "Porsche Macan showcase", category: "Vehicle launch", group: "Vehicle launches", image: "/images/projects/page18_1.jpg", alt: "Porsche Macan and Taycan displayed inside a marquee" },
   { title: "Garnier Green Science Lab", category: "Brand activation", group: "Launches & activations", location: "Delhi NCR", image: "/images/projects/page26_2.jpg", alt: "Garnier branded glass-walled activation pavilion" },
+  { title: "Khelo India Games", category: "Sports event venue", group: "Games", location: "Rajasthan", image: "/images/projects/khelo-india/venue-aerial.jpg", alt: "Aerial view of a long white clear-span marquee with Khelo India branding and green turf" },
   { title: "Zelestra solar milestone", category: "Corporate event", group: "Corporate & conferences", image: "/images/projects/page13_2.jpg", alt: "Zelestra branded marquee at a solar power site" },
   { title: "IGWC 2025 conference", category: "Conference & dining", group: "Corporate & conferences", image: "/images/projects/page15_1.jpg", alt: "Conference dining marquee with blue and white table settings" },
   { title: "Hero MotoCorp pagoda village", category: "Corporate hospitality", group: "Sports & golf", image: "/images/projects/page21_1.jpg", alt: "Row of branded Hero MotoCorp pagodas around a lawn" },
   { title: "Adani golf hospitality", category: "Golf event", group: "Sports & golf", location: "Pan India", image: "/images/projects/page28_2.jpg", alt: "Hard-wall hospitality marquee beside a golf course" },
   { title: "Glass-roof wedding marquee", category: "Wedding venue", group: "Weddings & social", image: "/images/projects/page14_1.jpg", alt: "Transparent-roof wedding marquee with draped interiors" },
-  { title: "Fairmont Udaipur", category: "Wedding infrastructure", group: "Weddings & social", location: "Udaipur", image: "/images/weddings-udaipur/page31_1.jpg", alt: "Glass-walled marquee on a lawn at Fairmont Udaipur" },
+  {
+    title: "Fairmont Udaipur",
+    category: "Wedding infrastructure",
+    group: "Weddings & social",
+    location: "Udaipur",
+    image: `${fairmont}/marquee-day.jpg`,
+    alt: "White clear-span marquee with full-height glass walls and a side canopy on a lawn",
+    photos: [
+      { src: `${fairmont}/marquee-day.jpg`, alt: "White clear-span marquee with full-height glass walls and a side canopy on a lawn" },
+      { src: `${fairmont}/marquee-dusk.jpg`, alt: "Glass-fronted marquee lit from inside at dusk" },
+      { src: `${fairmont}/lounge.jpg`, alt: "Marquee lounge with draped ceiling, cream sofas, marble-finish counter and glass walls" }
+    ]
+  },
   { title: "Wedding celebrations", category: "Wedding interiors", group: "Weddings & social", image: "/images/weddings/page32_1.jpg", alt: "Wedding dining area with draped ceiling and chandeliers" },
   { title: "Social events", category: "Celebration venue", group: "Weddings & social", image: "/images/social-events/page33_1.jpg", alt: "Red draped celebration marquee with crystal chandeliers" },
   { title: "Trident dining marquee", category: "Hotel dining setup", group: "Hospitality & dining", location: "Delhi NCR", image: "/images/dining/page30_2.jpg", alt: "Clear-roof dining marquee with stage at a Trident hotel" },
-  { title: "BMW 7 Series lounge", category: "Vehicle display & lounge", group: "Launches & activations", image: "/images/projects/page23_1.jpg", alt: "BMW cars on display beside a glass-walled lounge marquee" }
+  { title: "BMW 7 Series lounge", category: "Vehicle display & lounge", group: "Vehicle launches", image: "/images/projects/page23_1.jpg", alt: "BMW cars on display beside a glass-walled lounge marquee" }
 ];
 
 export const productRange = [
@@ -88,10 +116,10 @@ export const teamPhotos = [
 ];
 
 export const installationSteps = [
-  { title: "Site preparation", copy: "Survey, levelling and layout marking to the approved plan.", image: "/images/installation/page35_1.jpg", alt: "Temporary structure site layout during installation" },
-  { title: "Frame assembly", copy: "Aluminium frames raised and anchored by our in-house crew.", image: "/images/installation/page35_2.jpg", alt: "Event structure frame being assembled by the installation crew" },
-  { title: "Roof & walling", copy: "Roof fabric, hard walls or glass panels fitted to spec.", image: "/images/installation/page35_3.jpg", alt: "Crew installing roof members on the marquee frame" },
-  { title: "Interiors & services", copy: "Flooring, power, AC and draping installed in sequence.", image: "/images/installation/page36_1.jpg", alt: "Large marquee structure installation at an event site" },
+  { title: "Site preparation", copy: "Survey, levelling and layout marking to the approved plan.", image: "/images/installation/site-preparation.jpg", alt: "Clear Span Events crew in helmets and safety vests at a site briefing before installation" },
+  { title: "Frame assembly", copy: "Aluminium frames raised and anchored by our in-house crew.", image: "/images/installation/frame-assembly.jpg", alt: "Crane lifting the aluminium frame of a clear-span marquee into place on a hotel lawn" },
+  { title: "Roof & walling", copy: "Roof fabric, hard walls or glass panels fitted to spec.", image: "/images/installation/roof-walling.jpg", alt: "Two Clear Span Events team members inside a clear-roof marquee with white draped ceiling" },
+  { title: "Interiors & services", copy: "Flooring, power, AC and draping installed in sequence.", image: "/images/installation/interiors-services.jpg", alt: "Marquee interior with part-transparent roof, lighting, stage screen and round tables set for a corporate golf event" },
   { title: "Handover & support", copy: "Final checks, walkthrough and on-site support during the event.", image: "/images/installation/page36_2.jpg", alt: "Clear Span Events installation team on site" }
 ];
 
@@ -104,8 +132,9 @@ export const eventTypes = ["Wedding", "Corporate event", "Exhibition", "Brand ac
 export const quoteAddOns = ["Wooden flooring", "Maxima stalls", "Air conditioning", "Electricals", "Cloth ceiling & draping", "Furniture", "Mobile toilets"];
 
 export const contacts = [
-  { name: "Narender Rathore", phone: "+91 93100 91706", tel: "+919310091706" },
-  { name: "Abhishek Sharma", phone: "+91 92050 54889", tel: "+919205054889" }
+  { name: "Abhishek Sharma", phone: "+91 92050 54889", tel: "+919205054889", email: "abhishek@clearspanevents.com" },
+  { name: "Narender Rathore", phone: "+91 93100 91706", tel: "+919310091706", email: "rathore@clearspanevents.com" }
 ];
 
+export const corporateAddress = "Office No. 846, 8th Floor, Tower A, Spaze IT Park, Sector 49, Gurgaon";
 export const companyAddress = "Property No. 55, 2nd Floor, Lane-2, Westend Marg, Near Saket Metro, Saidulajaib, New Delhi 110030";

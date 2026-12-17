@@ -16,8 +16,6 @@ const solutions = [
   { label: "Past projects", href: "/projects" }
 ];
 
-const stats = site.stats.slice(0, 3);
-
 function ColumnTitle({ children }: { children: string }) {
   return <h3 className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[.18em] text-white">
     <span aria-hidden="true" className="h-px w-5 bg-brand-orange" />{children}
@@ -43,13 +41,6 @@ export default async function Footer() {
             <p className="text-xs font-bold uppercase tracking-[.18em] text-brand-amber">Planning an event?</p>
             <h2 className="mt-3 font-display text-[2rem] font-medium leading-[1.08] tracking-[-.03em] sm:text-4xl lg:text-[2.75rem]">Your venue. <span className="italic text-brand-amber">Ready for the moment.</span></h2>
             <p className="mt-3 max-w-xl text-sm leading-6 text-white/75 md:text-base md:leading-7">{site.cta.copy}</p>
-            <dl className="mt-7 grid grid-cols-3 divide-x divide-white/15 sm:flex">
-              {stats.map(stat => <div key={stat.label} className="px-3 first:pl-0 sm:px-7">
-                <dt className="sr-only">{stat.label}</dt>
-                <dd className="whitespace-nowrap font-display text-xl font-medium tabular-nums text-white sm:text-3xl">{stat.value}</dd>
-                <dd className="mt-1 text-[10px] font-semibold uppercase leading-tight tracking-[.1em] text-white/55 sm:text-[11px] sm:tracking-[.12em]">{stat.label}</dd>
-              </div>)}
-            </dl>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
             <Link href="/contact" data-quote className="btn-primary min-h-[52px] px-7">Get a quote <ArrowUpRight size={17} aria-hidden="true" /></Link>
@@ -84,16 +75,18 @@ export default async function Footer() {
       <div className="sm:col-span-2 lg:col-span-1">
         <ColumnTitle>Get in touch</ColumnTitle>
         <ul className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
-          {settings.phones.map(contact => <li key={contact.phone}><a href={telHref(contact.phone)} className="group flex items-center gap-3 rounded-2xl bg-white/[.04] p-3 ring-1 ring-white/[.08] transition hover:bg-white/[.08] hover:ring-white/20">
+          {settings.phones.map(contact => <li key={contact.phone} className="rounded-2xl bg-white/[.04] p-3 ring-1 ring-white/[.08] transition hover:bg-white/[.08] hover:ring-white/20"><a href={telHref(contact.phone)} className="group flex items-start gap-3">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-orange/15 text-brand-orange transition group-hover:bg-brand-orange group-hover:text-white"><Phone size={16} aria-hidden="true" /></span>
-            <span className="min-w-0"><span className="block text-sm font-semibold tabular-nums">{contact.phone}</span><span className="block text-xs text-white/50">{contact.name}</span></span>
-          </a></li>)}
-          <li className="sm:col-span-2 lg:col-span-1"><a href={`mailto:${settings.email}`} className="group flex items-center gap-3 rounded-2xl bg-white/[.04] p-3 ring-1 ring-white/[.08] transition hover:bg-white/[.08] hover:ring-white/20">
+            <span className="min-w-0"><span className="block text-sm font-semibold tabular-nums">{contact.phone}</span>{contact.name && <span className="block text-xs text-white/50">{contact.name}</span>}</span>
+          </a>
+            {contact.email && <a href={`mailto:${contact.email}`} className="ml-[52px] mt-1 block break-all text-xs text-white/75 transition-colors hover:text-brand-amber">{contact.email}</a>}
+          </li>)}
+          <li className="mt-3 sm:col-span-2 lg:col-span-1"><a href={`mailto:${settings.email}`} className="group flex items-center gap-3 rounded-2xl bg-white/[.04] p-3 ring-1 ring-white/[.08] transition hover:bg-white/[.08] hover:ring-white/20">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-orange/15 text-brand-orange transition group-hover:bg-brand-orange group-hover:text-white"><Mail size={16} aria-hidden="true" /></span>
             <span className="min-w-0 break-all text-sm font-semibold">{settings.email}</span>
           </a></li>
         </ul>
-        <p className="mt-4 flex items-start gap-3 text-sm leading-6 text-white/60"><MapPin size={16} aria-hidden="true" className="mt-1 shrink-0 text-brand-amber" />{settings.address}</p>
+        {[{ label: "Corporate office", address: settings.corporateAddress }, { label: "Delhi office", address: settings.address }].filter(office => office.address).map(office => <p key={office.label} className="mt-4 flex items-start gap-3 text-sm leading-6 text-white/60"><MapPin size={16} aria-hidden="true" className="mt-1 shrink-0 text-brand-amber" /><span><span className="block font-semibold text-white">{office.label}</span>{office.address}</span></p>)}
       </div>
     </div>
 

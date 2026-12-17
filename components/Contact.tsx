@@ -22,18 +22,20 @@ export default async function Contact() {
             </div>
 
             <ul className="mt-7 space-y-4 border-t border-white/10 pt-6 text-sm">
-              {settings.phones.map(contact => <li key={contact.phone}><a href={telHref(contact.phone)} className="group flex items-center gap-3">
+              {settings.phones.map(contact => <li key={contact.phone}><a href={telHref(contact.phone)} className="group flex items-start gap-3">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[.07] text-brand-amber transition duration-300 group-hover:bg-brand-orange group-hover:text-white"><Phone size={15} aria-hidden="true" /></span>
-                <span><span className="block font-semibold tabular-nums transition-colors group-hover:text-brand-amber">{contact.phone}</span><span className="block text-xs text-white/55">{contact.name}</span></span>
-              </a></li>)}
-              <li><a href={`mailto:${settings.email}`} className="group flex items-center gap-3">
+                <span><span className="block font-semibold tabular-nums transition-colors group-hover:text-brand-amber">{contact.phone}</span>{contact.name && <span className="block text-xs text-white/55">{contact.name}</span>}</span>
+              </a>
+                {contact.email && <a href={`mailto:${contact.email}`} className="ml-12 mt-1 block break-all text-[13px] text-white/80 transition-colors hover:text-brand-amber">{contact.email}</a>}
+              </li>)}
+              <li className="pt-4"><a href={`mailto:${settings.email}`} className="group flex items-center gap-3">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[.07] text-brand-amber transition duration-300 group-hover:bg-brand-orange group-hover:text-white"><Mail size={15} aria-hidden="true" /></span>
                 <span className="break-all font-semibold transition-colors group-hover:text-brand-amber">{settings.email}</span>
               </a></li>
-              <li className="flex items-start gap-3">
+              {[{ label: "Corporate office", address: settings.corporateAddress }, { label: "Delhi office", address: settings.address }].filter(office => office.address).map(office => <li key={office.label} className="group flex items-start gap-3">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[.07] text-brand-amber transition duration-300 group-hover:bg-brand-orange group-hover:text-white"><MapPin size={15} aria-hidden="true" /></span>
-                <span className="text-[13px] leading-5 text-white/70">{settings.address}</span>
-              </li>
+                <span><span className="block font-semibold">{office.label}</span><span className="mt-0.5 block text-[13px] leading-5 text-white/70">{office.address}</span></span>
+              </li>)}
             </ul>
 
             <p className="mt-7 inline-flex items-center gap-2 rounded-full bg-white/[.07] px-3 py-1.5 text-xs font-semibold text-white/80"><BadgeCheck size={14} aria-hidden="true" className="text-brand-amber" /> ISO 9001:2015 · 15+ years</p>

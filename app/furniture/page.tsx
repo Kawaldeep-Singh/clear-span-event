@@ -2,7 +2,6 @@ import SiteShell from "@/components/SiteShell";
 import PageHero from "@/components/PageHero";
 import RentalCatalogue from "@/components/RentalCatalogue";
 import { EnquiryProvider } from "@/components/Enquiry";
-import Contact from "@/components/Contact";
 import { eventEssentials, essentialCategories, luxuryCategories, luxuryFurniture, showRentalPrices } from "@/data/rentals";
 import { pageMetadata } from "@/lib/seo";
 
@@ -13,7 +12,6 @@ export default function FurniturePage() {
     <EnquiryProvider>
       <RentalCatalogue id="luxury" eyebrow="Luxury collection" title="Pieces that set" accent="the tone." description="Sofas, marble tables, cane accents and office sets—with live stock counts. Tap “Enquire” to shortlist pieces for your quote." categories={luxuryCategories} items={luxuryFurniture} note={showRentalPrices ? "Rates are indicative and per item as listed in our catalogue. Final pricing, delivery and set-up are confirmed in your quote." : undefined}/>
       <RentalCatalogue id="essentials" tone="warm" eyebrow="Event essentials" title="The practical side," accent="covered." description="Bar stools, standing tables, white lounges, stage chairs, queue managers, tower ACs and hygiene units for exhibitions and large gatherings." categories={essentialCategories} items={eventEssentials}/>
-      <Contact/>
     </EnquiryProvider>
   </SiteShell>;
 }

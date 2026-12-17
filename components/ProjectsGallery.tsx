@@ -10,6 +10,8 @@ import { ProjectFillerCard } from "./GridFiller";
 import { emptyCells, fillerClasses } from "@/lib/gridFill";
 
 type Group = (typeof projectGroups)[number];
+// A category appears as a tab only once it has at least one project.
+const visibleGroups = projectGroups.filter(name => name === "All" || projectGallery.some(item => item.group === name));
 
 export default function ProjectsGallery({ limit }: { limit?: number }) {
   const [group, setGroup] = useState<Group>("All");
@@ -50,12 +52,12 @@ export default function ProjectsGallery({ limit }: { limit?: number }) {
 
   return <section id="projects" className="bg-white py-14 md:py-20"><div className="site-container">
     <Reveal><div className="mb-10 grid gap-6 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
-      <div><p className="eyebrow">Selected work</p><h2 className="section-title mt-4">Projects that <span className="italic text-brand-orange">make an impression.</span></h2></div>
-      <p className="lead max-w-xl lg:justify-self-end">Product launches, golf championships, corporate ceremonies and weddings—built for brands that can’t afford a second take.</p>
+      <div><p className="eyebrow">{limit ? "Selected work" : "Project gallery"}</p><h2 className="section-title mt-4">{limit ? "Projects that " : "Browse by "}<span className="italic text-brand-orange">{limit ? "make an impression." : "event type."}</span></h2></div>
+      <p className="lead max-w-xl lg:justify-self-end">{limit ? "Product launches, golf championships, corporate ceremonies and weddings—built for brands that can’t afford a second take." : "Choose a category below and open any project to see its photos up close."}</p>
     </div></Reveal>
 
     {showFilters && <div role="group" aria-label="Filter projects" className="-mx-[5vw] mb-8 flex gap-2 overflow-x-auto px-[5vw] pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
-      {projectGroups.map(name => {
+      {visibleGroups.map(name => {
         const selected = name === group;
         return <button key={name} type="button" aria-pressed={selected} onClick={() => { setGroup(name); setActive(null); }} className={`chip shrink-0 ${selected ? "border-brand-midnight bg-brand-midnight text-white" : "border-brand-midnight/15 bg-white text-brand-midnight hover:border-brand-midnight/40"}`}>{name}</button>;
       })}
